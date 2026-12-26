@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MWW • Hangminták címkézése</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0e1726;color:#eaf0f9}
+    *{box-sizing:border-box} body{margin:0} main{max-width:1120px;margin:auto;padding:30px 20px}
+    h1{font-size:clamp(1.5rem,3vw,2.15rem);margin:0 0 8px}p{color:#aebcd0;margin:0 0 24px}
+    .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .back{display:inline-block;margin-bottom:18px;color:#8fd7fc;text-decoration:none;padding:7px 0}.back:hover{text-decoration:underline}
+    select,button,input{background:#1b2b40;color:#eaf0f9;border:1px solid #3e526e;border-radius:9px;padding:10px 12px;font:inherit}
+    button{cursor:pointer}button:hover{background:#304462}button:disabled{opacity:.45;cursor:default}
+    #notice{min-height:20px;color:#92ceac}.sample-cards{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}.sample-cards .empty{grid-column:1/-1}
+    .item{background:#162439;border:1px solid #2d425e;border-radius:14px;padding:17px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+    .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+    .filename{overflow-wrap:anywhere;font-weight:650}.small{font-size:12px;color:#aebcd0}
+    .pill{background:#29405f;border-radius:100px;padding:5px 10px;font-size:12px}
+    .options{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .options button.active{outline:2px solid #80b7ff;background:#315987}
+    .options .false.active{outline-color:#ff9c88;background:#773b3f}
+    audio{width:100%;height:45px}.notes{display:flex;gap:8px;flex-wrap:wrap}
+    .notes input{flex:1;min-width:180px}.empty{padding:35px;text-align:center;color:#b1bfd2;border:1px dashed #405475;border-radius:12px}
+    @media(min-width:850px){.item{grid-template-columns:1fr 1fr;align-items:center}.detail{grid-column:1/-1}}
+    @media(min-width:1000px){.sample-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sample-cards .item{grid-template-columns:minmax(0,1fr);align-items:stretch}}
+  </style>
+</head>
+<body><main>
+  <a id="back-home" class="back" href="#" aria-label="Vissza a LIORA SpeakerID kezdőoldalára">← Vissza a SpeakerID kezdőoldalra</a>
+  <h1>🎙️ MWW – tanító minták</h1>
+  <p>Hallgasd vissza a capture WAV-okat, majd osztályozd őket. A „téves” minta nem használható pozitív beszélőtanításhoz.</p>
+  <div class="bar">
+    <label for="filter">Szűrés:</label>
+    <select id="filter"><option value="ALL">Összes minta</option><option value="PENDING">Címkézetlen</option><option value="UNKNOWN">Ismeretlen</option><option value="FALSE_TRIGGER">Téves ébresztés</option></select>
+    <button id="refresh">↻ Frissítés</button>
+    <span id="count" class="small"></span>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section id="items" class="sample-cards"></section>
+</main><script>
+const tr=typeof translate==='function'?translate:(v=>v);
+const uiLocale=typeof language==='string'?language:'hu';
+const apiError=typeof translateError==='function'?translateError:((v,status)=>v||'HTTP '+status);
+
+// App is mounted below a per-installation Ingress prefix; never use root-absolute URLs.
+const appBase=new URL(location.pathname.replace(/\/training\/?$/, '/'),location.origin);
+document.getElementById('back-home').href=appBase.toString();
+const endpoint=new URL('api/training',appBase).toString();
+let names={UNKNOWN:tr('Ismeretlen'),FALSE_TRIGGER:tr('Téves ébresztés')};
+let choices=[];
+let samples=[];
+const $=s=>document.querySelector(s);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function notice(msg,error=false){$('#notice').textContent=msg;$('#notice').style.color=error?'#ffac9e':'#92ceac';}
+async function request(url,options){const r=await fetch(url,options);if(!r.ok){let data=await r.json().catch(()=>({}));throw new Error(apiError(data.detail,r.status));}return await r.json();}
+async function load(){try{notice('');const [result,family]=await Promise.all([request(endpoint+'/samples'),request(new URL('api/family',appBase))]);names=Object.fromEntries([...family.persons.map(p=>[p.id,p.display_name]),['UNKNOWN',tr('Ismeretlen')],['FALSE_TRIGGER',tr('Téves ébresztés')]]);choices=[...family.persons.map(p=>[p.id,p.display_name]),['UNKNOWN',tr('+ Ismeretlen')],['FALSE_TRIGGER',tr('✖ Téves')]];const filter=$('#filter'),previous=filter.value;filter.replaceChildren(...[['ALL',tr('Összes minta')],['PENDING',tr('Címkézetlen')],...choices].map(([id,name])=>{const o=el('option','',name);o.value=id;return o;}));filter.value=[...filter.options].some(o=>o.value===previous)?previous:'ALL';samples=result.samples;draw();}catch(e){notice(e.message,true);}}
+function draw(){const mode=$('#filter').value;const shown=samples.filter(s=>mode==='ALL'||(mode==='PENDING'?!s.label:s.label===mode));$('#count').textContent=`${shown.length} / ${samples.length}${tr(" minta")}`;const root=$('#items');root.replaceChildren();if(!shown.length){root.append(el('div','empty',tr('Ebben a kategóriában nincs minta.')));return;}
+ for(const s of shown){const card=el('article','item');const info=el('div');const meta=el('div','meta');meta.append(el('span','filename',s.file));meta.append(el('span','pill',s.speaker_id||names[s.label]||tr('Címkézetlen')));info.append(meta);info.append(el('div','small',new Date(s.created_at).toLocaleString(uiLocale)+' · '+(s.size_bytes/1024).toFixed(1)+' kB'));card.append(info);
+ const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=new URL(s.audio_url,appBase).toString();card.append(audio);
+ const detail=el('div','detail');const opts=el('div','options');for(const [value,label] of choices){const btn=el('button',(s.label===value?'active ':'')+(value==='FALSE_TRIGGER'?'false':''),label);btn.type='button';btn.onclick=()=>save(s,value,note.value,btn);opts.append(btn);}const clear=el('button','',tr('Címke törlése'));clear.type='button';clear.onclick=async()=>{try{await request(endpoint+'/label/'+s.id,{method:'DELETE'});notice(tr('Címke törölve.'));await load();}catch(e){notice(e.message,true);}};opts.append(clear);detail.append(opts);
+ const notes=el('div','notes');const note=document.createElement('input');note.placeholder=tr('Megjegyzés (pl. dobszóló / OK NABU)');note.maxLength=500;note.value=s.note||'';notes.append(note);const update=el('button','',tr('Megjegyzés mentése'));update.type='button';update.onclick=()=>{if(!s.label){notice(tr('Előbb válassz címkét!'),true);return;}save(s,s.label,note.value,update);};notes.append(update);detail.append(notes);card.append(detail);root.append(card);
+ }
+}
+async function save(s,label,note,btn){btn.disabled=true;try{const res=await request(endpoint+'/label/'+s.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({label,note})});notice(`${tr("Mentve: ")}${s.file} → ${res.speaker_id||names[label]}`);await load();}catch(e){notice(e.message,true);}finally{btn.disabled=false;}}
+$('#filter').addEventListener('change',draw);$('#refresh').addEventListener('click',load);load();
+</script></body></html>

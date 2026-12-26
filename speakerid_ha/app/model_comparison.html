@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeakerID – Összehasonlítás</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0e1726;color:#edf2fc}body{margin:0}main{max-width:1060px;margin:auto;padding:24px}a{color:#8fd7fc}section{background:#192b42;border:1px solid #30445e;border-radius:12px;padding:20px;margin-top:16px}select,button{font:inherit;background:#254864;color:#fff;border:1px solid #4d7c9f;border-radius:8px;padding:9px;max-width:100%}button:disabled,select:disabled{opacity:.55}p{color:#b4c2d5}progress{width:100%}label{display:block;margin:10px 0 6px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #30445e}th:first-child,td:first-child{text-align:left}th{color:#b4c2d5}.warning{color:#ffd191}
+</style></head><body><main>
+<a href="model-training">← Modell tanítása</a> · <a href="model-activation">Modellaktiválás és visszaállítás →</a>
+<h1>Modellek összehasonlítása</h1>
+<section>
+<label for="plan">Közös összehasonlítási terv</label><select id="plan" disabled></select>
+<div class="choices"><div><label for="left">Első profiljelölt</label><select id="left" disabled></select></div><div><label for="right">Második profiljelölt</label><select id="right" disabled></select></div></div>
+<p id="selection" role="status">Betöltés…</p>
+<button id="start" disabled>Kiértékelés indítása</button> <button id="cancel" disabled>Megszakítás</button> <button id="reload">Lista frissítése</button>
+<p id="job" role="status">Betöltés…</p><progress id="progress" max="1" value="0" hidden></progress>
+</section>
+<section>
+<h2>Mentett eredmények</h2>
+<label for="report">Kiértékelés</label><select id="report"></select>
+<p id="reportinfo"></p><p id="warning" class="warning"></p>
+<button id="exportcsv" disabled>CSV export</button><div id="tables"></div>
+<p id="limitations"></p>
+</section>
+</main><script>
+const tr=typeof translate==='function'?translate:(v=>v);
+const uiLocale=typeof language==='string'?language:'hu';
+const apiError=typeof translateError==='function'?translateError:((v,status)=>v||'HTTP '+status);
+
+const $=id=>document.getElementById(id);
+const names={campplus_legacy:tr('CAMPPlus – eredeti'),campplus_pooling_fix:tr('CAMPPlus – javított')};
+const modelName=id=>names[id]||id;
+let candidates=[], busy=false, loading=false, evaluationRunning=false, trainingRunning=true, latestReport=null, candidateRequest=0, reportRequest=0;
+async function get(path){const r=await fetch(path);if(!r.ok)throw Error(tr('Adatok nem érhetők el'));return r.json();}
+function option(value,label){return new Option(label,value);}
+function label(c){return modelName(c.model_id)+' · '+c.run_id;}
+function controls(){
+ const selectable=!busy&&!loading&&!evaluationRunning&&!trainingRunning;
+ for(const id of ['left','right','plan'])$(id).disabled=!selectable;
+ $('start').disabled=!selectable||candidates.length<2||$('left').value===$('right').value;
+ $('cancel').disabled=busy||!evaluationRunning;$('reload').disabled=busy||loading||evaluationRunning;
+}
+async function refreshCandidates(){
+ const request=++candidateRequest, plan=$('plan').value;
+ loading=true;controls();
+ try{
+  const rows=plan?(await get('api/model-comparison/candidates?plan_id='+encodeURIComponent(plan))).candidates:[];
+  if(request!==candidateRequest)return;
+  candidates=rows;
+  for(const [i,id] of ['left','right'].entries()){
+   const el=$(id);el.replaceChildren();for(const [n,c] of candidates.entries())el.append(option(String(n),label(c)));
+   if(candidates[i])el.value=String(i);
+  }
+  $('selection').textContent=candidates.length<2?tr('Ehhez a tervhez két elkészült profiljelölt szükséges.'):tr('Mindkét profil azonos, rögzített tesztmintákon kerül kiértékelésre.');
+ }catch(e){if(request===candidateRequest){candidates=[];$('left').replaceChildren();$('right').replaceChildren();$('selection').textContent=e.message;}}
+ finally{if(request===candidateRequest){loading=false;controls();}}
+}
+async function refreshLists(){
+ try{
+  const previous=$('plan').value, data=await get('api/model-training/plans');
+  $('plan').replaceChildren();
+  for(const p of data.plans)$('plan').append(option(p.id,new Date(p.created_at).toLocaleString(uiLocale)+' · '+p.holdout_count+tr(' tesztminta')));
+  if(data.plans.some(p=>p.id===previous))$('plan').value=previous;
+  await refreshCandidates();await refreshReports();
+ }catch(e){candidates=[];$('selection').textContent=e.message;controls();}
+}
+async function refreshReports(preferred){
+ try{
+  const old=preferred||$('report').value, r=await get('api/model-comparison/reports');
+  $('report').replaceChildren(option('',tr('Válassz mentett kiértékelést')));
+  for(const item of r.reports)$('report').append(option(item.report_id,new Date(item.created_at).toLocaleString(uiLocale)+' · '+item.candidates.map(c=>modelName(c.model_id)).join(' / ')));
+  if(r.reports.some(p=>p.report_id===old))$('report').value=old;
+  await showReport();
+ }catch(e){$('reportinfo').textContent=e.message;}
+}
+function table(title,rows,leftTitle,rightTitle){
+ const h=document.createElement('h3');h.textContent=title;$('tables').append(h);
+ const wrap=document.createElement('div');wrap.className='scroll';const t=document.createElement('table');
+ for(const [i,row] of [[tr('Mutató'),leftTitle,rightTitle],...rows].entries()){
+  const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i===0?'th':'td');cell.textContent=value;tr.append(cell);}t.append(tr);
+ }
+ wrap.append(t);$('tables').append(wrap);
+}
+const fmt=n=>n==null?'–':String(n);
+const pct=n=>n==null?'–':(100*n).toFixed(1)+'%';
+const ms=n=>n==null?'–':n+' ms';
+function metricRows(a,b){return [
+ [tr('Tesztminták'),a.total,b.total],[tr('Helyes'),a.correct,b.correct],[tr('Téves személy'),a.wrong_person,b.wrong_person],
+ ['UNKNOWN',a.unknown,b.unknown],[tr('Feldolgozási hiba'),a.errors,b.errors],[tr('Pontosság'),pct(a.accuracy),pct(b.accuracy)],
+ [tr('Átlagos feldolgozás'),ms(a.mean_ms),ms(b.mean_ms)],[tr('Medián feldolgozás'),ms(a.median_ms),ms(b.median_ms)]];}
+async function showReport(){
+ const id=$('report').value, request=++reportRequest;
+ $('exportcsv').disabled=true;
+ $('tables').replaceChildren();$('reportinfo').textContent='';$('warning').textContent='';$('limitations').textContent='';
+ if(!id)return;
+ try{
+  const r=await get('api/model-comparison/reports/'+encodeURIComponent(id));
+  if(request!==reportRequest)return;
+  const [a,b]=r.results, an=modelName(a.model_id)+' · '+a.run_id,bn=modelName(b.model_id)+' · '+b.run_id;
+  $('reportinfo').textContent=tr('Küszöb: ')+r.threshold+tr(' · margin: ')+r.min_margin+tr(' · közös terv: ')+r.comparison_plan_id.slice(0,12);
+  $('warning').textContent=(r.same_actual_training_samples?'':tr('A tényleges tanítóminták eltérnek; a különbség nem tulajdonítható kizárólag a modellnek. '))+(r.paired_valid_count<r.holdout_count?tr('Nem minden minta volt mindkét modellel feldolgozható.'):'');
+  table(tr('Összesített eredmény'),[...metricRows(a.overall,b.overall),
+   [tr('Közösen feldolgozható minták'),r.paired_valid_count,r.paired_valid_count],[tr('Ebből helyes'),...r.paired_correct]],an,bn);
+  for(const p of a.persons){
+   const q=b.persons.find(x=>x.id===p.id);if(!q)continue;
+   table(p.name,[[tr('Tanításhoz felhasznált minták'),a.trained_counts[p.id]||0,b.trained_counts[p.id]||0],
+     [tr('Van profil'),p.profile_present?tr('Igen'):tr('Nem'),q.profile_present?tr('Igen'):tr('Nem')],...metricRows(p,q)],an,bn);
+  }
+  $('exportcsv').disabled=false;
+  $('limitations').textContent=tr('A mérés címkézett, ismert személyekre vonatkozik. Nem mér valódi idegen beszélők téves elfogadását, és nem független külső teszt. Nem aktivál modellt.');
+ }catch(e){if(request===reportRequest)$('reportinfo').textContent=e.message;}
+}
+async function refresh(){
+ try{
+  const r=await get('api/model-comparison'),j=r.job;
+  evaluationRunning=j.state==='RUNNING';trainingRunning=r.training_running||r.activation_running;
+  const states={IDLE:tr('Még nem indult'),RUNNING:tr('Kiértékelés folyamatban'),COMPLETE:tr('Kiértékelés elkészült'),FAILED:tr('Kiértékelés sikertelen'),CANCELLED:tr('Megszakítva'),INTERRUPTED:tr('Leállítás miatt megszakadt')};
+  const p=r.progress;$('progress').hidden=!p||!evaluationRunning;
+  if(p){$('progress').max=p.total;$('progress').value=p.processed;}
+  $('job').textContent=trainingRunning?tr('Másik modellművelet fut – várj a befejezésére'):(states[j.state]||j.state)+(p?' · '+modelName(p.model_id)+' · '+p.run_id+' · '+p.processed+'/'+p.total:'');
+  if(j.state==='COMPLETE'&&j.report_id!==latestReport){latestReport=j.report_id;await refreshReports(j.report_id);}
+ }catch(e){$('job').textContent=e.message;trainingRunning=true;}
+ finally{controls();}
+}
+async function action(path,body){
+ busy=true;controls();
+ try{const r=await fetch('api/model-comparison/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const result=await r.json();alert(typeof result.detail==='string'?apiError(result.detail,r.status):tr('A művelet sikertelen'));}}
+ catch(e){alert(tr('A művelet nem érhető el'));}
+ finally{busy=false;await refresh();}
+}
+function csvCell(value){
+ let text=String(value??'');
+ if(/^[\s]*[=+@-]/.test(text)&&!/^[-+]?[0-9]+(?:[.,][0-9]+)?(?:%| ms)?$/.test(text))text="'"+text;
+ return '"'+text.replaceAll('"','""')+'"';
+}
+$('exportcsv').onclick=()=>{
+ if($('exportcsv').disabled)return;
+ const rows=[[tr('Jelentés'),$('report').value],[tr('Kontextus'),$('reportinfo').textContent],[tr('Figyelmeztetés'),$('warning').textContent],[tr('Korlátozások'),$('limitations').textContent],[]];
+ for(const item of $('tables').children){
+  if(item.tagName==='H3'){rows.push([item.textContent]);continue;}
+  for(const tr of item.querySelectorAll('tr'))rows.push(Array.from(tr.cells,c=>c.textContent));
+  rows.push([]);
+ }
+ const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='speakerid-comparison-'+$('report').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('plan').onchange=refreshCandidates;$('left').onchange=controls;$('right').onchange=controls;$('report').onchange=showReport;$('reload').onclick=refreshLists;
+$('start').onclick=()=>action('start',{comparison_plan_id:$('plan').value,candidates:[$('left').value,$('right').value].map(i=>({model_id:candidates[i].model_id,run_id:candidates[i].run_id}))});
+$('cancel').onclick=()=>action('cancel',{});
+(async()=>{await refreshLists();await refresh();setInterval(refresh,2000);})();
+</script></body></html>

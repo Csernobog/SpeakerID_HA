@@ -1,0 +1,34 @@
+name: SpeakerID HA App preflight
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "speakerid_ha/**"
+      - ".github/workflows/ha-speakerid-app.yml"
+  pull_request:
+    paths:
+      - "speakerid_ha/**"
+      - ".github/workflows/ha-speakerid-app.yml"
+permissions:
+  contents: read
+jobs:
+  static-and-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install PyYAML
+      - run: python speakerid_ha/check_app.py
+      - run: node --check speakerid_ha/app/ui/shell.js && node speakerid_ha/test_ui_frontend.js
+      - name: Build HA App container (amd64 smoke)
+        run: docker build --pull --build-arg BUILD_ARCH=amd64 --tag liora-speakerid-preflight:ci ./speakerid_ha
+      - name: Run all packaged regression scripts offline
+        run: |
+          docker run --rm --network none --entrypoint sh liora-speakerid-preflight:ci -ec 'for t in /app/test_*.py; do echo "=== $t ==="; python "$t"; done'
+      - name: Test ASGI import and Ingress path normalization
+        run: |
+          docker run --rm --network none --entrypoint python liora-speakerid-preflight:ci -c "import addon_app, web_app; print('ASGI IMPORT PASS')"
+          docker run --rm --network none --entrypoint python liora-speakerid-preflight:ci -c "from web_app import normalize_ingress_path; assert normalize_ingress_path('//')=='/'; assert normalize_ingress_path('//training')=='/training'; assert normalize_ingress_path('/api/status')=='/api/status'; print('INGRESS PATH NORMALIZATION PASS')"

@@ -1,0 +1,77 @@
+# Native HA proof-of-concept; requires 0.2.10-dev4 source metadata.
+# Use consenting household/non-sensitive test calendars: voice recognition and
+# the freshness heuristic are not authentication or exact utterance correlation.
+alias: SpeakerID - Mai naptár
+description: ""
+triggers:
+  - trigger: conversation
+    command:
+      - Mi van a naptárba
+      - Mi van a naptárban
+actions:
+  - variables:
+      source_satellite: "{{ trigger.satellite_id | default('', true) }}"
+
+      speaker_sensor: >-
+        {% set matches = states.sensor
+           | selectattr('attributes.assist_satellite_entity_id', 'defined')
+           | selectattr('attributes.speaker_id', 'defined')
+           | selectattr('attributes.assist_satellite_entity_id', 'eq', source_satellite)
+           | map(attribute='entity_id') | list if source_satellite else [] %}
+        {{ matches[0] if matches | length == 1 else '' }}
+
+      recognition: >-
+        {{ dict(states[speaker_sensor].attributes)
+           if speaker_sensor and has_value(speaker_sensor)
+           else {} }}
+
+      speaker_name: >-
+        {{ recognition.get('display_name') or '' }}
+
+      calendar_entity: >-
+        {{ (recognition.get('preferences') or {}).get('calendar_entity', '') }}
+
+      recognition_age: >-
+        {{ as_timestamp(now()) -
+           as_timestamp(recognition.get('last_speak'), 0) }}
+
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ source_satellite != ''
+                 and recognition.get('assist_satellite_entity_id') == source_satellite
+                 and speaker_name != ''
+                 and recognition.get('speaker_id') not in ['UNKNOWN', none]
+                 and 0 <= recognition_age <= 15
+                 and calendar_entity.startswith('calendar.')
+                 and has_value(calendar_entity) }}
+        sequence:
+          - action: calendar.get_events
+            target:
+              entity_id: "{{ calendar_entity }}"
+            data:
+              start_date_time: "{{ today_at('00:00') }}"
+              end_date_time: >-
+                {{ today_at('00:00') + timedelta(days=1) }}
+            response_variable: agenda
+            continue_on_error: true
+
+          - set_conversation_response: >-
+              {% if agenda is not defined or agenda is not mapping or calendar_entity not in agenda %}
+                Sajnos nem sikerült lekérdeznem a naptáradat.
+              {% else %}
+                {% set events = agenda[calendar_entity]['events'] %}
+                {% if events | length > 0 %}
+                  {{ speaker_name }}, a mai naptáradban a következő események vannak:
+                  {{ events | map(attribute='summary') | join(', ') }}.
+                {% else %}
+                  {{ speaker_name }}, mára nincs bejegyzés a naptáradban.
+                {% endif %}
+              {% endif %}
+
+    default:
+      - set_conversation_response: >-
+          Sajnos nem tudom megállapítani, melyik naptárat kérdezzem le.
+
+mode: parallel

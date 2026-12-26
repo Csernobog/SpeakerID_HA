@@ -1,3 +1,27 @@
 # LIORA SpeakerID for Home Assistant
 
-Repository preparation in progress. No release is available yet.
+Local speaker identification and personal context for Home Assistant. Identify a trained speaker from short wake-word audio and expose their selected preferences to native HA automations, templates and dashboards. No external LLM is required.
+
+**Installation preview: 0.2.12-dev5.** The 1.0 release has not been announced. Repository installation, update, backup/restore and target-architecture verification are pending.
+
+[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
+
+## Installation
+
+Requires Home Assistant with Supervisor-managed Apps (for example HAOS). Add `https://github.com/Csernobog/SpeakerID_HA` in Settings → Apps → Install app → Repositories, or use the button above. Open **LIORA SpeakerID**, install, configure MQTT and start. The Supervisor builds the container on-device; the manifest declares aarch64 and amd64.
+
+Use a separate test environment first. Do not remove your existing local app to try this repository; repository apps have different identities and persistent storage.
+
+## Components and documentation
+
+- [Home Assistant App](speakerid_ha/README.md)
+- [English guide](docs/en/README.md) · [Magyar útmutató](docs/hu/README.md)
+- [ESPHome component compatibility and publication status](esphome/COMPATIBILITY.md)
+- [Installation acceptance checklist](docs/RELEASE-TEST.md)
+- [Changes](speakerid_ha/CHANGELOG.md) · [Third-party notices](THIRD_PARTY.md)
+
+The matching ESPHome wake-word capture component is required for sample collection. Stock Assist satellites do not send these recordings. The component source is a separately versioned deliverable and will only be included after compatibility and upstream license review.
+
+**Not authentication.** Speaker scores are probabilistic; recognition and the Assist request are asynchronous. Never use a voice match alone for sensitive authorization. Keep samples, profiles, preferences and backups private; never expose the collector to the internet.
+
+Project-owned HA App source and documentation: [Apache-2.0](LICENSE). Third-party code and models retain their own licenses.

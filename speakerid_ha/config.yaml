@@ -1,0 +1,60 @@
+name: LIORA SpeakerID
+version: "0.2.12-dev5"
+slug: liora_speakerid
+description: Local speaker identification and personal context for Home Assistant
+url: https://github.com/Csernobog/SpeakerID_HA
+stage: experimental
+arch:
+  - aarch64
+  - amd64
+startup: application
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+ingress_entry: /
+panel_icon: mdi:account-voice
+panel_title: LIORA SpeakerID
+boot: auto
+init: false
+ports:
+  8124/tcp: 1824
+ports_description:
+  8124/tcp: ESP32 PCM sample upload and collector health only
+watchdog: http://[HOST]:[PORT:8124]/health
+map:
+  - type: app_config
+    read_only: true
+    path: /config
+options:
+  mqtt_host: core-mosquitto
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_password: ""
+  mqtt_prefix: speakerid_ha
+  threshold: 0.65
+  margin: 0.05
+  auto_download_model: true
+  daily_summary: true
+  sample_goal: 30
+  person_goal: 10
+  wav_quota_mb: 1024
+  free_reserve_mb: 1024
+  unlabeled_retention_days: 30
+  auto_cleanup: false
+schema:
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_user: str
+  mqtt_password: password
+  mqtt_prefix: str
+  threshold: float
+  margin: float
+  auto_download_model: bool
+  daily_summary: bool
+  sample_goal: int(1,100000)
+  person_goal: int(3,100000)
+  wav_quota_mb: int(1,1048576)
+  free_reserve_mb: int(512,1048576)
+  unlabeled_retention_days: int(0,3650)
+  auto_cleanup: bool
+

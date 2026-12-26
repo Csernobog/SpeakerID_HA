@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIORA SpeakerID – Műholdak</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0e1726;color:#edf2fc}
+body{margin:0}main{max-width:980px;margin:auto;padding:28px 20px}
+h1{font-size:1.75rem}p,small{color:#b4c2d5}
+a{color:#8fd7fc}button,input{color:#edf2fc;background:#1a304a;border:1px solid #47617c;border-radius:8px;padding:8px 11px;font:inherit}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.back{display:inline-block;margin-bottom:16px}
+.item{border-bottom:1px solid #30445e;padding:10px 0;margin:0}.grid input:not([type=checkbox]){width:100%}.grid input[type=checkbox]{margin-right:6px}
+.grid{display:grid;grid-template-columns:1fr minmax(150px,230px) auto;gap:12px;align-items:end}
+.name{font-weight:650}label{display:block;color:#b4c2d5;font-size:.82rem;margin-bottom:5px}
+.note{font-size:.84rem;margin-top:8px}
+.status{margin:12px 0;min-height:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.grid button{justify-self:start}}
+</style></head>
+<body><main>
+<a id="back-home" class="back" href="#">← Vissza a SpeakerID kezdőoldalra</a>
+<h1>📡 Assist Satellite műholdak</h1>
+<p>A Home Assistantban felderített műholdak. A kapcsoló csak az adott firmware <code>X-Device-ID</code> azonosítójával küldött minták fogadását engedélyezi. A firmware-ben a mintaküldést külön támogatni kell.</p>
+<button id="reload" type="button">↻ Műholdak újrafelderítése</button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section id="items"></section>
+<p><small>Az új műholdak alapból tiltottak. A mintafogadást műholdanként kézzel engedélyezd. A műhold neve nem feltétlenül egyezik a firmware X-Device-ID értékével. Tiltás esetén HTTP 403, a WAV nem kerül mentésre. A lista a Home Assistant Assist Satellite entitásait mutatja, nem a firmware képességeit.</small></p>
+</main><script>
+const tr=typeof translate==='function'?translate:(v=>v);
+const uiLocale=typeof language==='string'?language:'hu';
+const apiError=typeof translateError==='function'?translateError:((v,status)=>v||'HTTP '+status);
+
+const base=new URL(location.pathname.replace(/\/satellites\/?$/, '/'),location.origin);
+document.querySelector('#back-home').href=base.toString();
+const endpoint=new URL('api/satellites',base).toString();
+const $=q=>document.querySelector(q);
+const el=(tag,cls,value)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(value!==undefined)a.textContent=value;return a;};
+function message(v,error=false){$('#status').textContent=v;$('#status').style.color=error?'#ffac9e':'#9dd9ab';}
+function defaultId(item){return item.entity_id.split('.')[1];}
+async function load(){
+ message(tr('Felderítés...'));
+ try{
+   const r=await fetch(endpoint);
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const data=await r.json();
+   if(data.discovery_error){message(tr('A HA felderítés nem elérhető: ')+apiError(data.discovery_error),true);}
+   else message(data.satellites.length+tr(' Assist Satellite találat'));
+   const root=$('#items');root.replaceChildren();
+   const assignments=data.permissions||{};
+   for(const sat of data.satellites){
+     const existing=Object.entries(assignments).find(([id,p])=>p.entity_id===sat.entity_id);
+     const guess=defaultId(sat);
+     const legacy=!existing&&assignments[guess]&&assignments[guess].entity_id===null;
+     const mapped=existing?existing[0]:guess;
+     const enabled=existing?existing[1].enabled===true:Boolean(legacy&&assignments[guess].enabled);
+     const card=el('article','item');const grid=el('div','grid');
+     const info=el('div');info.append(el('div','name',sat.name));info.append(el('div','note',sat.entity_id+' · '+sat.state));
+     const field=el('div');const lbl=el('label','', tr('Firmware X-Device-ID'));const id=el('input');id.value=mapped;id.maxLength=48;id.autocomplete='off';lbl.append(id);field.append(lbl);
+     const actions=el('div');const toggle=el('input');toggle.type='checkbox';toggle.checked=enabled;
+     const toggleLabel=el('label','',tr('Engedélyezve'));toggleLabel.prepend(toggle);
+     const button=el('button','',tr('Mentés'));
+     button.onclick=async()=>{
+       const next=toggle.checked;
+       button.disabled=true;
+       try{
+         const r=await fetch(endpoint+'/permission',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({entity_id:sat.entity_id,device_id:id.value.trim(),enabled:next})});
+         if(!r.ok){const e=await r.json().catch(()=>({detail:'HTTP '+r.status}));throw Error(apiError(e.detail,r.status));}
+         await load();
+       }catch(e){message(tr('Nem sikerült menteni: ')+e.message,true);button.disabled=false;}
+     };
+     actions.append(toggleLabel,button);grid.append(info,field,actions);card.append(grid);
+     if(legacy)card.append(el('div','note',tr('Korábbról engedélyezett firmware-azonosító; kapcsoláskor összerendeljük ezzel a HA-entitással.')));
+     root.append(card);
+   }
+   if(!data.satellites.length&&!data.discovery_error)root.append(el('div','item',tr('Nem található assist_satellite.* entitás a Home Assistantban.')));
+ }catch(e){message(tr('Felderítési hiba: ')+e.message,true);}
+}
+$('#reload').onclick=load;
+load();
+</script></body></html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeakerID – Modellaktiválás</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0e1726;color:#edf2fc}body{margin:0}main{max-width:1000px;margin:auto;padding:24px}a{color:#8fd7fc}nav{display:flex;gap:16px;flex-wrap:wrap}section{background:#192b42;border:1px solid #30445e;border-radius:12px;padding:20px;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}select,button{font:inherit;background:#254864;color:#fff;border:1px solid #4d7c9f;border-radius:8px;padding:9px;max-width:100%}button:disabled,select:disabled{opacity:.55}p,dt{color:#b4c2d5}dd{margin:4px 0 12px;overflow-wrap:anywhere}label{display:block;margin-bottom:8px}.warning{color:#ffd191}.success{color:#9fe0b0}h2{font-size:1.2rem}
+</style></head><body><main>
+<nav><a href="./">← SpeakerID</a><a href="model-training">Modell tanítása</a><a href="model-comparison">Összehasonlítás</a></nav>
+<h1>Modellaktiválás és visszaállítás</h1>
+<div class="cards">
+<section><h2>Aktív modell és profil</h2><dl id="active"></dl><p id="recognition"></p></section>
+<section><h2>Előző működő modell és profil</h2><dl id="previous"></dl><button id="rollback" disabled>Előző pár visszaállítása</button></section>
+</div>
+<p id="state" role="status">Állapot betöltése…</p>
+<p id="transition"></p>
+<section>
+<h2>Profiljelölt aktiválása</h2>
+<label for="candidate">Elkészült tanítás</label><select id="candidate" disabled></select>
+<p id="candidateinfo"></p>
+<p>A kiválasztott modell és profil együtt lép életbe. Az aktiválás nem automatikus; a döntés előtt ajánlott az összehasonlító kiértékelés.</p>
+<button id="activate" disabled>Modell és profil aktiválása</button> <button id="reload">Lista frissítése</button>
+<p id="feedback" role="status"></p>
+</section>
+</main><script>
+const tr=typeof translate==='function'?translate:(v=>v);
+const uiLocale=typeof language==='string'?language:'hu';
+const apiError=typeof translateError==='function'?translateError:((v,status)=>v||'HTTP '+status);
+
+const $=id=>document.getElementById(id);
+const names={campplus_legacy:tr('CAMPPlus – eredeti'),campplus_pooling_fix:tr('CAMPPlus – javított')};
+const model=id=>names[id]||id;
+let candidates=[], current=null, pending=false, loading=false, request=0;
+async function get(path){const r=await fetch(path);if(!r.ok)throw Error(tr('Adatok nem érhetők el'));return r.json();}
+function showBundle(id,b){
+ const el=$(id),wasOpen=el.querySelector('details')?.open||false;el.replaceChildren();
+ const rows=b?[[tr('Modell'),model(b.model_id)],[tr('Profil eredete'),b.origin==='legacy_import'?tr('Migrált tanítás'):b.run_id]]:[[tr('Állapot'),tr('Nincs nyilvántartott pár')]];
+ for(const [k,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v||'–';el.append(dt,dd);}
+ if(b){const dt=document.createElement('dt'),dd=document.createElement('dd'),details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=tr('Technikai részletek');details.open=wasOpen;details.append(summary);for(const [k,v] of [[tr('Profil SHA256'),b.profile_sha256],[tr('Modell SHA256'),b.model_sha256]]){const line=document.createElement('p');line.textContent=k+': '+(v||'–');details.append(line);}dd.append(details);el.append(dt,dd);}
+}
+function picked(){return candidates[Number($('candidate').value)];}
+function candidateInfo(){
+ const c=picked();
+ $('candidateinfo').textContent=c?tr('Tanított személyek: ')+c.profile_speakers.join(', ')+tr(' · minták: ')+Object.entries(c.trained_counts).map(([k,v])=>k+': '+v).join(', ')+(c.comparison_plan_id?tr(' · Összehasonlítási terv: ')+c.comparison_plan_id.slice(0,12):tr(' · Nincs összehasonlítási terv')):tr('Nincs elkészült profiljelölt.');
+}
+function controls(){
+ const selectable=!!current&&!pending&&!loading&&!current.busy&&!current.other_work;
+ const c=picked(),same=c&&current?.active?.model_id===c.model_id&&current?.active?.run_id===c.run_id;
+ $('candidate').disabled=!selectable||!candidates.length;
+ $('activate').disabled=!selectable||!current.can_activate||!c||same;
+ $('rollback').disabled=!selectable||!current.can_rollback||!current.previous;
+ $('reload').disabled=pending||loading;
+}
+async function refresh(){
+ try{
+  current=await get('api/model-activation');
+  showBundle('active',current.active);showBundle('previous',current.previous);
+  $('recognition').textContent=current.recognition_ready?tr('Felismerés működik'):tr('Nincs aktív felismerő');
+  const states={ACTIVE:tr('Aktív modell ellenőrzött'),RECOVERED_PREVIOUS:tr('Az előző modell automatikusan helyreállítva'),UNTRACKED_FALLBACK:tr('Felismerés működik, de nincs ellenőrzött visszaállítási pár'),RECOVERY_REQUIRED:tr('Aktív pár nem állítható helyre'),UNSELECTED:tr('Még nincs kiválasztott modell'),UNAVAILABLE:tr('Modellkezelés nem elérhető')};
+  $('state').textContent=current.busy?tr('Modellváltás folyamatban…'):current.other_work?tr('Másik modellművelet fut – várj a befejezésére'):states[current.state]||current.state;
+  $('state').className=(!current.can_activate&&!current.busy)?'warning':'';
+  const transition=current.last_transition, reasons={USER_ACTIVATION:tr('Aktiválás'),USER_ROLLBACK:tr('Visszaállítás'),STARTUP_RECOVERY:tr('Automatikus helyreállítás'),LEGACY_BOOTSTRAP:tr('Migrált modell rögzítése')};
+  $('transition').textContent=transition?tr('Utolsó váltás: ')+(reasons[transition.reason]||transition.reason)+' · '+new Date(transition.at).toLocaleString(uiLocale):'';
+ }catch(e){current=null;$('state').textContent=e.message;}
+ finally{controls();}
+}
+async function refreshList(){
+ const token=++request;loading=true;controls();
+ try{
+  const c=picked(),data=await get('api/model-activation/candidates');
+  if(token!==request)return;
+  candidates=data.candidates;$('candidate').replaceChildren();
+  for(const [i,row] of candidates.entries())$('candidate').append(new Option(model(row.model_id)+' · '+row.run_id,String(i)));
+  if(c){const index=candidates.findIndex(row=>row.model_id===c.model_id&&row.run_id===c.run_id);if(index>=0)$('candidate').value=String(index);}
+  candidateInfo();
+ }catch(e){if(token===request){candidates=[];$('candidate').replaceChildren();$('candidateinfo').textContent=e.message;}}
+ finally{if(token===request){loading=false;controls();}}
+ await refresh();
+}
+async function action(path,body){
+ pending=true;controls();$('feedback').className='';$('feedback').textContent=tr('Ellenőrzés és inicializálás folyamatban…');
+ try{
+  const r=await fetch('api/model-activation/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?apiError(data.detail,r.status):tr('A művelet nem sikerült'));
+  $('feedback').className='success';$('feedback').textContent=tr('Sikeres modellváltás: ')+model(data.active.model_id);
+ }catch(e){$('feedback').className='warning';$('feedback').textContent=e.message+tr(' – ellenőrizd az aktuális állapotot.');}
+ finally{pending=false;await refresh();}
+}
+$('candidate').onchange=()=>{candidateInfo();controls();};
+$('reload').onclick=refreshList;
+$('activate').onclick=()=>{
+ const c=picked();if(!c||!current)return;
+ if(confirm(tr('Aktiválod ezt a modell–profil párt?\n')+model(c.model_id)+' · '+c.run_id))
+  action('activate',{model_id:c.model_id,run_id:c.run_id,expected_active_id:current.active?.id||null,confirmed:true});
+};
+$('rollback').onclick=()=>{
+ if(!current?.previous)return;
+ if(confirm(tr('Visszaállítod az előző működő modell–profil párt?\n')+model(current.previous.model_id)))
+  action('rollback',{expected_active_id:current.active?.id||null,expected_previous_id:current.previous.id,confirmed:true});
+};
+(async()=>{await refreshList();setInterval(refresh,2000);})();
+</script></body></html>

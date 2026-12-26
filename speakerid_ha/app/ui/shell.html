@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LIORA SpeakerID</title>
+<link rel="stylesheet" href="ui/shell.css"><script defer src="ui/panels.js"></script><script defer src="ui/shell.js?v=0.2.12-dev5"></script>
+</head><body><main class="app">
+<header class="fixed-shell">
+ <div class="heading"><h1><svg class="nav-icon brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>LIORA SpeakerID</h1><div class="actions"><label class="sr" for="language" data-i="language">Language</label><select id="language"><option value="en">EN</option><option value="hu">HU</option></select><a class="button" href="https://github.com/Csernobog/SpeakerID_HA/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
+ <div class="statusline"><div><small data-i="running">Running state</small><strong id="running">—</strong></div><div><small data-i="health">App health</small><strong class="status" id="health">—</strong></div><div><small data-i="model">Model</small><strong id="model">—</strong></div><div><small>MQTT</small><strong id="mqtt">—</strong></div></div>
+ <div class="actions right"><button id="info" data-i="more">More Info</button></div>
+ <section class="recognition"><div class="heading"><strong data-i="last">Last Recognition</strong><time id="last">—</time></div><div class="statusline rec"><div><small data-i="person">Person</small><div class="speaker-line"><strong id="speaker">—</strong><span id="score" class="score" hidden></span></div></div><div><small data-i="device">Device</small><strong id="device">—</strong></div><div><small data-i="latency">Recognition time</small><strong id="latency">—</strong></div></div></section>
+</header>
+<nav class="tabs" aria-label="Main navigation"><button data-tab="family">Family</button><button data-tab="preferences">Preferences</button><button data-tab="devices">Devices</button><button data-tab="model">Model</button><button data-tab="services">Services</button></nav>
+<nav class="tabs subtabs" id="subtabs" aria-label="Section navigation" hidden></nav>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div id="workspace">
+ <section id="person-panel" class="view" hidden></section><section id="mapping-panel" class="view" hidden></section><section id="preferences-panel" class="view" hidden></section>
+ <section id="devices-panel" class="view" hidden><div id="devices-host"></div></section>
+ <section id="labeling-panel" class="view" hidden><div id="samples-host"></div></section>
+ <section id="train-panel" class="view" hidden><div id="train-host"></div></section>
+ <section id="compare-panel" class="view" hidden><div id="compare-host"></div></section>
+ <section id="setup-panel" class="view" hidden><div id="acquire-host"></div><div id="setup-host"></div></section>
+ <section id="services-panel" class="view" hidden><section id="standalone-panel" class="surface"></section><div id="storage-host"></div></section>
+</div>
+<dialog id="more-dialog"><div class="heading"><h2 data-i="more">More Info</h2><button id="close-info" data-i="close">Close</button></div><p id="nextstep"></p><dl id="details"></dl><h3 data-i="readiness">Training readiness</h3><div id="traininginfo"></div></dialog>
+<dialog id="person-list"><div class="heading"><h2 data-i="list">Person details</h2><button id="close-list" data-i="close">Close</button></div><div id="list-body"></div></dialog>
+</main></body></html>

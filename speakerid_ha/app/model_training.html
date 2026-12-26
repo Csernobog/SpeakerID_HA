@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeakerID – Tanítás</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0e1726;color:#edf2fc}body{margin:0}main{max-width:760px;margin:auto;padding:24px}a{color:#8fd7fc}section{background:#192b42;border:1px solid #30445e;border-radius:12px;padding:20px;margin-top:16px}select,button{font:inherit;background:#254864;color:#fff;border:1px solid #4d7c9f;border-radius:8px;padding:9px}button:disabled,select:disabled{opacity:.55}p{color:#b4c2d5}progress{width:100%}label{display:block;margin-bottom:8px}
+</style></head><body><main>
+<a href="./">← Vissza a SpeakerID kezdőoldalra</a>
+<h1>Modell tanítása</h1>
+<a href="model-comparison">Modellek összehasonlítása és eredmények →</a> · <a href="model-activation">Modellaktiválás és visszaállítás →</a>
+<section>
+<h2>Modellbeszerzés</h2>
+<label for="downloadmodel">Elérhető modellverzió</label><select id="downloadmodel"></select>
+<p>A letöltés és ellenőrzés külön tárolóba telepíti a modellt. Nem cseréli le az aktív modellt vagy a tanított profilokat.</p>
+<button id="download" disabled>Modell letöltése</button>
+<button id="downloadcancel" disabled>Letöltés megszakítása</button>
+<p id="downloadstate" role="status">Betöltés…</p>
+<progress id="downloadprogress" max="1" value="0" hidden></progress>
+<details><summary>Technical details</summary><p id="downloadcheck"></p></details>
+</section>
+<section>
+<h2>Közös összehasonlítási terv</h2>
+<p>A terv rögzíti az aktuális személycímkéket és a hangminták tartalmát. A modellekhez azonos tervet válassz: a tesztminták nem kerülnek a tanításba. Címkejavítás után készíts új tervet. Ismeretlen és téves ébresztés címkék nem részei ennek a mérésnek.</p>
+<button id="newplan" disabled>Új összehasonlítási terv készítése</button>
+<label for="plan">Tanítási és tesztminta-felosztás</label><select id="plan"><option value="">Nincs terv – minden címkézett személyminta</option></select>
+<p id="planstatus" role="status"></p><div id="plancounts"></div>
+<h2>Tanítás</h2>
+<label for="model">Telepített modell</label><select id="model"></select>
+<p>Az új tanítás külön profiljelöltet készít, a meglévő felismerés nem változik. A pontosságot külön kiértékelés mutatja majd; terv nélkül nincs független tesztminta-felosztás.</p>
+<button id="start" disabled>Tanítás indítása</button>
+<button id="cancel" disabled>Megszakítás</button>
+</section>
+<section>
+<h2>Tanítás állapota</h2><p id="state" role="status">Betöltés…</p>
+<progress id="progress" max="1" value="0" hidden></progress>
+<p id="details"></p>
+</section>
+<script>
+const tr=typeof translate==='function'?translate:(v=>v);
+const uiLocale=typeof language==='string'?language:'hu';
+const apiError=typeof translateError==='function'?translateError:((v,status)=>v||'HTTP '+status);
+
+const $=id=>document.getElementById(id);
+let busy=false, planBusy=false, plans=[];
+function showPlan(){
+ const selected=plans.find(p=>p.id===$('plan').value);
+ $('plancounts').replaceChildren();
+ if(!selected)return;
+ const total=document.createElement('p');total.textContent=selected.training_count+tr(' tanító / ')+selected.holdout_count+tr(' tesztminta');$('plancounts').append(total);
+ for(const p of selected.persons){const line=document.createElement('p');line.textContent=p.name+': '+p.training+tr(' tanító / ')+p.holdout+tr(' teszt')+(p.holdout?'':tr(' · nincs független tesztminta'));$('plancounts').append(line);}
+}
+async function refreshPlans(preferred){
+ try{
+  const result=await fetch('api/model-training/plans');if(!result.ok)throw Error(tr('A tervek nem érhetők el'));
+  const previous=preferred||$('plan').value;plans=(await result.json()).plans;
+  $('plan').replaceChildren(new Option(tr('Nincs terv – minden címkézett személyminta'),''));
+  for(const p of plans)$('plan').append(new Option(new Date(p.created_at).toLocaleString(uiLocale)+' · '+p.training_count+'/'+p.holdout_count+tr(' minta'),p.id));
+  if(plans.some(p=>p.id===previous))$('plan').value=previous;
+  showPlan();
+ }catch(e){$('planstatus').textContent=e.message;}
+}
+$('plan').onchange=showPlan;
+$('newplan').onclick=async()=>{
+ planBusy=true;$('newplan').disabled=true;$('start').disabled=true;
+ $('planstatus').textContent=tr('Minták ellenőrzése és terv készítése…');
+ try{
+  const r=await fetch('api/model-training/plans',{method:'POST'}), result=await r.json();
+  if(!r.ok)throw Error(typeof result.detail==='string'?apiError(result.detail,r.status):tr('A terv nem készült el'));
+  $('planstatus').textContent=tr('Terv rögzítve. Ugyanezt válaszd mindkét modellhez.');
+  await refreshPlans(result.id);
+ }catch(e){$('planstatus').textContent=e.message;}
+ finally{planBusy=false;await refresh();}
+};
+const names={campplus_legacy:tr('CAMPPlus – eredeti'),campplus_pooling_fix:tr('CAMPPlus – javított')};
+const states={IDLE:tr('Még nem indult'),RUNNING:tr('Tanítás folyamatban'),CANDIDATE:tr('Profiljelölt elkészült – nincs aktiválva'),FAILED:tr('A tanítás sikertelen'),CANCELLED:tr('Megszakítva'),INTERRUPTED:tr('Leállítás miatt megszakadt')};
+async function refresh(){
+ try{
+  const response=await fetch('api/model-training');
+  if(!response.ok)throw Error(tr('Állapot nem elérhető'));
+  const data=await response.json(), prev=$('model').value, j=data.job;
+  $('model').replaceChildren();
+  for(const m of data.models){const o=document.createElement('option');o.value=m.id;o.textContent=names[m.id]||m.id;$('model').append(o);}
+  if(data.models.some(m=>m.id===prev))$('model').value=prev;
+  const activating=data.activation_running;
+  const a=data.acquisition, downloading=a.state==='DOWNLOADING', prevDownload=$('downloadmodel').value;
+  $('downloadmodel').replaceChildren();
+  for(const m of data.catalog.filter(m=>!m.installed)){const o=document.createElement('option');o.value=m.id;o.textContent=names[m.id]||m.id;$('downloadmodel').append(o);}
+  if(Array.from($('downloadmodel').options).some(o=>o.value===prevDownload))$('downloadmodel').value=prevDownload;
+  $('downloadmodel').disabled=busy||activating||downloading||!$('downloadmodel').options.length;
+  $('download').disabled=$('downloadmodel').disabled;
+  $('downloadcancel').disabled=busy||!downloading;
+  const acquisitionStates={IDLE:tr('Nincs folyamatban lévő letöltés'),DOWNLOADING:tr('Letöltés és ellenőrzés folyamatban'),INSTALLED:tr('Ellenőrzött modell telepítve – nincs aktiválva'),FAILED:tr('A letöltés vagy ellenőrzés sikertelen'),CANCELLED:tr('Letöltés megszakítva')};
+  $('downloadstate').textContent=(a.model_id?(names[a.model_id]||a.model_id)+' · ':'')+(acquisitionStates[a.state]||a.state);
+  $('downloadprogress').hidden=!downloading;
+  $('downloadprogress').max=a.total_bytes||1;$('downloadprogress').value=a.received_bytes||0;
+  $('downloadcheck').textContent=a.state==='FAILED'&&a.observed_sha256?tr('Várt SHA256: ')+a.expected_sha256+tr(' · kapott: ')+a.observed_sha256+' · '+(names[a.observed_model_id]||tr('Ismeretlen modell')):'';
+  const running=j.state==='RUNNING';
+  const evaluating=data.evaluation_running;
+  $('newplan').disabled=busy||planBusy||running;$('plan').disabled=busy||planBusy||running;
+  $('start').disabled=busy||planBusy||running||evaluating||activating||!data.models.length;$('model').disabled=busy||running;$('cancel').disabled=busy||!running;
+  $('state').textContent=activating?tr('Modellváltás folyamatban'):evaluating?tr('Kiértékelés folyamatban – a tanítás vár'):states[j.state]||j.state;
+  const p=data.progress;$('progress').hidden=!p;
+  if(p){$('progress').max=p.total||1;$('progress').value=p.processed;}
+  $('details').textContent=[j.model_id?(names[j.model_id]||j.model_id):'',p?`${p.processed}/${p.total}${tr(" minta · cache: ")}${p.cache_hits}`:'',j.run_id||'',j.comparison_plan_id?tr('Terv: ')+j.comparison_plan_id.slice(0,12):''].filter(Boolean).join(' · ');
+ }catch(e){$('state').textContent=e.message;$('start').disabled=true;$('cancel').disabled=true;$('download').disabled=true;$('downloadcancel').disabled=true;$('newplan').disabled=true;$('plan').disabled=true;}
+}
+async function action(path,body){
+ busy=true;$('newplan').disabled=true;$('plan').disabled=true;$('start').disabled=true;$('cancel').disabled=true;$('download').disabled=true;$('downloadcancel').disabled=true;
+ try{const r=await fetch('api/model-training/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const result=await r.json();alert(typeof result.detail==='string'?apiError(result.detail,r.status):tr('A művelet sikertelen'));}}catch(e){alert(tr('A művelet nem érhető el'));}
+ finally{busy=false;await refresh();}
+}
+$('download').onclick=()=>action('download',{model_id:$('downloadmodel').value});
+$('downloadcancel').onclick=()=>action('download-cancel',{});
+$('start').onclick=()=>action('start',{model_id:$('model').value,comparison_plan_id:$('plan').value||null});
+$('cancel').onclick=()=>action('cancel',{});
+refreshPlans();refresh();setInterval(refresh,2000);
+</script></main></body></html>

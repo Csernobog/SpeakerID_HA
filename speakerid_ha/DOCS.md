@@ -1,0 +1,14 @@
+# LIORA SpeakerID – App setup
+
+**Preview 0.2.12-dev5** — verify in a test HA installation first.
+
+1. Configure the MQTT broker host, port and credentials on the App configuration page (enable the HA MQTT integration).
+2. Start the app and open its web interface; inspect Running state, App Health, model and MQTT.
+3. Devices: select a discovered Assist Satellite; enter its exact firmware X-Device-ID and explicitly enable capture. Use alphanumeric or hyphenated firmware capture IDs (no underscores in this preview; filenames use underscores as separators).
+4. On compatible satellite firmware, set the capture URL to `http://<HA-IP>:1824/api/speaker/sample`. Do not expose this port to the internet. Stock firmware will not send samples.
+5. Family → Person: register stable person IDs. Model → Labeling: review/label captured WAVs. Model → Setup/Train: obtain a model, train a candidate and explicitly activate its verified model/profile pair.
+6. Preferences and Family → Mapping: define optional values and selectively enable Publish for use in HA. Services → Standalone HA access is optional and disabled by default.
+
+SpeakerID is not authentication. Back up the entire app before updates. Sample export is not a full app backup.
+
+[Full EN guide](https://github.com/Csernobog/SpeakerID_HA/blob/main/docs/en/README.md) · [Magyar útmutató](https://github.com/Csernobog/SpeakerID_HA/blob/main/docs/hu/README.md) · [Known limitations](https://github.com/Csernobog/SpeakerID_HA/blob/main/docs/RELEASE-TEST.md)
