@@ -13,12 +13,19 @@ Release candidate sequence: 0.2.12-dev5 (first clean public install), then 0.2.1
 | Automatic legacy CAMPPlus download and hash identification | Passed on dev5 |
 | Preference deletion/retired ID protection and new assignment | Passed on dev5 |
 | Capture, MQTT and recognition after clean install | Pending |
-| Same-repository update preserving `/data`, models, labels, profiles, preferences, settings | Pending |
+| Native same-repository update discovery, version comparison, changelog, installation and running state | Passed dev5 → dev6 on operator test host |
+| Persistence of synthetic person ID, display name, aliases, preference definition and assignment | Passed dev5 → dev6 |
+| Legacy CAMPPlus model availability and hash identity after update | Passed dev5 → dev6; no fresh-download observation in current process |
+| Persistence of WAVs, labels, active profiles, device policy and configuration/port settings | Pending; not exercised by the empty-sample update |
 | Backup/restore and migration from local app | Pending |
 | WARNING/CRITICAL, recovery without restart and eligible cleanup on target | Pending |
 | ESPHome component source/licensing and version qualification | Pending |
 
 Treat the app as experimental. Never fill a live HA disk to test storage failure; simulate free-space thresholds on isolated test systems.
+
+## Operator acceptance — 2026-12-26
+
+The public repository appeared in the native App Store, dev5 installed and started independently of the existing local app, and the original CAMPPlus model was automatically acquired. The native Update dialog showed dev5 → dev6 and rendered the changelog; Keep backup of the last version was enabled. After update, dev6 reports Running, Ingress opens, the synthetic person and associated preference remain, and More Info reports one person, model available (`campplus_legacy`), zero samples and no trained profile. This is a successful installation/update smoke test, not full recognition or migration acceptance. Backup creation was requested in the UI; restore has not been tested. Runtime architecture has not been independently recorded.
 
 ## Suggested clean install
 1. Use a separate HAOS system; add the repository, inspect the app card, install 0.2.12-dev5.
