@@ -1,0 +1,24 @@
+# Fragment for an existing ESPHome 2026.11.3 Assist satellite (ESP32 with PSRAM).
+# Merge into existing sections; replace host, capture ID and MWW ID as required.
+substitutions:
+  speaker_id_url: "http://HA_IP:1824/api/speaker/sample"
+  speaker_id_device: "study-sat"
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/Csernobog/SpeakerID_HA
+      ref: e9bd8acf6a19f46704efa5b8349c2a365c21fa2e
+      path: esphome/components/micro_wake_word_speaker_ID/2026.11
+    components: [micro_wake_word]
+    refresh: never
+
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          id(mww).enable_sample_capture(
+            "${speaker_id_url}",
+            "${speaker_id_device}"
+          );

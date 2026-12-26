@@ -2,7 +2,7 @@
 
 Local speaker identification and personal context for Home Assistant. Identify a trained speaker from short wake-word audio and expose their selected preferences to native HA automations, templates and dashboards. No external LLM is required.
 
-**Installation preview: 0.2.12-dev6.** The 1.0 release has not been announced. Initial repository discovery, installation, startup, Ingress and automatic model download passed on the operator's test host. Native update, backup/restore and remaining target-architecture verification are pending.
+**Installation preview: 0.2.12-dev6.** The 1.0 release has not been announced. Initial repository discovery, installation, startup, Ingress and automatic model download passed on the operator's test host. Native update and synthetic person/preference persistence passed; backup/restore and remaining target-architecture verification are pending.
 
 [![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
 
@@ -20,7 +20,7 @@ Use a separate test environment first. Do not remove your existing local app to 
 - [Installation acceptance checklist](docs/RELEASE-TEST.md)
 - [Changes](speakerid_ha/CHANGELOG.md) · [Third-party notices](THIRD_PARTY.md)
 
-The matching ESPHome wake-word capture component is required for sample collection. Stock Assist satellites do not send these recordings. The component source is a separately versioned deliverable and will only be included after compatibility and upstream license review.
+The matching ESPHome wake-word capture component is required for sample collection. Stock Assist satellites do not send these recordings. The separately versioned ESPHome 2026.11.3 component is available for hardware-pilot testing; see the compatibility table and example. Other versions remain pending.
 
 **Not authentication.** Speaker scores are probabilistic; recognition and the Assist request are asynchronous. Never use a voice match alone for sensitive authorization. Keep samples, profiles, preferences and backups private; never expose the collector to the internet.
 

@@ -19,7 +19,8 @@ Release candidate sequence: 0.2.12-dev5 (first clean public install), then 0.2.1
 | Persistence of WAVs, labels, active profiles, device policy and configuration/port settings | Pending; not exercised by the empty-sample update |
 | Backup/restore and migration from local app | Pending |
 | WARNING/CRITICAL, recovery without restart and eligible cleanup on target | Pending |
-| ESPHome component source/licensing and version qualification | Pending |
+| ESPHome 2026.11.3 source and upstream license review | Passed; published hardware-pilot source, public Git-source build and isolated App capture pending |
+| ESPHome other component versions and broader hardware qualification | Pending |
 
 Treat the app as experimental. Never fill a live HA disk to test storage failure; simulate free-space thresholds on isolated test systems.
 
