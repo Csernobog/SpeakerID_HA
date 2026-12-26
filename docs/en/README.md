@@ -1,7 +1,13 @@
 # LIORA SpeakerID – User guide (preview)
 
+![LIORA SpeakerID – personalized voice assistant, illustrative example](../assets/speakerid-header.webp)
+
 ## Architecture and prerequisites
 SpeakerID answers "who spoke?", not "what was said?". A compatible ESPHome satellite sends a short wake-word PCM clip in parallel with the usual Assist pipeline. The App stores WAVs, extracts local CAMPPlus embeddings, compares trained profiles and publishes recognition/context to HA via MQTT. No external LLM is required. Stock satellites do not transmit this sample.
+
+![SpeakerID and Assist parallel processing diagram](../assets/speakerid-pipeline-en.webp)
+
+*Illustration of the parallel processing paths. SpeakerID analyzes the short wake-word sample; Assist STT transcribes the request audio, while intent interpretation happens downstream. SpeakerID does not block Assist, and its result may arrive later or be UNKNOWN.*
 
 Requires HAOS or another Supervisor-managed Apps environment, an MQTT broker and HA MQTT integration for discovery, plus compatible firmware. See [component status](../../esphome/COMPATIBILITY.md). The app declares ARM64 and AMD64; the clean repository install is still under test. 
 

@@ -1,7 +1,13 @@
 # LIORA SpeakerID – Felhasználói útmutató (telepítési előzetes)
 
+![LIORA SpeakerID – személyre szabott hangasszisztens, szemléltető példa](../assets/speakerid-header.webp)
+
 ## Rendszerfelépítés
 A SpeakerID a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre. A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel, majd MQTT-n adja át a felismerést és az engedélyezetten publikált preferenciákat. Nincs szükség külső LLM-re. A gyári Assist Satellite önmagában nem küld ilyen mintát.
+
+![A SpeakerID és az Assist STT párhuzamos működésének ábrája](../assets/speakerid-pipeline-hu.webp)
+
+*A párhuzamos feldolgozás szemléltetése. A SpeakerID a rövid ébresztési hangmintát elemzi; az Assist STT a kérés hanganyagát írja át szöveggé, a parancs értelmezése a következő lépésben történik. A SpeakerID nem blokkolja az Assist működését, eredménye később is érkezhet, vagy UNKNOWN lehet.*
 
 HAOS vagy Supervisor által kezelt Apps környezet, MQTT broker és HA MQTT integráció, illetve [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges. A manifest ARM64 és AMD64 architektúrát jelöl; tiszta Git-telepítésük még tesztelendő.
 
