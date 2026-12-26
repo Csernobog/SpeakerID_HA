@@ -1,6 +1,6 @@
 # LIORA SpeakerID – App setup
 
-**Preview 0.2.12-dev5** — verify in a test HA installation first.
+**Preview 0.2.12-dev6** — verify in a test HA installation first.
 
 1. Configure the MQTT broker host, port and credentials on the App configuration page (enable the HA MQTT integration).
 2. Start the app and open its web interface; inspect Running state, App Health, model and MQTT.

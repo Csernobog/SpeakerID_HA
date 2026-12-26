@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12-dev6 — native update test
+
+Version and cache-key increment only; no functional code or configuration schema changes. The first public installation, isolated startup, Ingress, automatic legacy CAMPPlus model acquisition, preference assignment and retired preference-ID protection were confirmed by the operator on dev5. Use dev6 to verify the native HA Update workflow and persistent state. No 1.0 release yet.
+
 ## 0.2.12-dev5 — installation preview
 
 - First clean, public HA App repository based on the accepted 0.2.12-dev4 UI.

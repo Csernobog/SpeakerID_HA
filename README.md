@@ -2,7 +2,7 @@
 
 Local speaker identification and personal context for Home Assistant. Identify a trained speaker from short wake-word audio and expose their selected preferences to native HA automations, templates and dashboards. No external LLM is required.
 
-**Installation preview: 0.2.12-dev5.** The 1.0 release has not been announced. Repository installation, update, backup/restore and target-architecture verification are pending.
+**Installation preview: 0.2.12-dev6.** The 1.0 release has not been announced. Initial repository discovery, installation, startup, Ingress and automatic model download passed on the operator's test host. Native update, backup/restore and remaining target-architecture verification are pending.
 
 [![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
 
