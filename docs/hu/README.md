@@ -138,6 +138,8 @@ A rendszer sikeres felismerés esetén képes egyénileg engedélyezett preferen
 |**Publish to automation**| Preferencia publikálása a HA family_preferences szenzorba.
 |**Delete**| Preferencia törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább|
 |**Save**|  Mentés |
+A létrehozott  preferenciákat a már fentebb említett Család - Összerendelés menüpontban tudjuk személyekhez kapcolni, és itt lehet az értéket is beállítani.
+![LIORA SpeakerID – Family](../assets/speakerid_Preferences_mapping.webp)****
 ### Eszközök
 KÉP<br/>
 - Devices: felderítés, azonosító, engedélyezés.
