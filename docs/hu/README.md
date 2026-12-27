@@ -152,7 +152,7 @@ A létrehozott  preferenciákat a már fentebb említett Család - Összerendel�
 | Disconnect | Preferencia és Személy kapcsolatának bontása - a preferenciát az adott személy nem publikálja felismeréskor |
 | Person details | Popup ablak a kiválasztott személy összes beállított preferenciájával |
 ### Eszközök
-KÉP<br/>
+![LIORA SpeakerID – Family](../assets/speakerid_Devices.webp)
 - Devices: felderítés, azonosító, engedélyezés.
 ### Modell
 KÉP<br/>
