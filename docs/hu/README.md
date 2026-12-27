@@ -3,7 +3,39 @@
 ![LIORA SpeakerID – személyre szabott hangasszisztens, szemléltető példa](../assets/speakerid-header.webp)
 
 ## Rendszerfelépítés
-A SpeakerID a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre.<br/> A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerés eredményét, és az engedélyezetten publikálandó preferenciákat - nincs szükség külső LLM-re.<br/> Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában nem küld ilyen mintát, mindenképpen szükséges a SpeakerID_HA-hoz fejlesztett saját MWW komponens használata. (lásd késöbb)
+A SpeakerID a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre.<br/> A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerés eredményét, és az engedélyezetten publikálandó preferenciákat - nincs szükség külső LLM-re. A felismerés eredményét a satelit eszköz saját feilsmerő szenzorjában publikálja:<br/>
+pl. sensor.dolgozo_speakerid_ha_speaker_id tartalma sikeres felismerés után:
+```
+icon: mdi:account-voice
+friendly_name: dolgozo SpeakerID HA Speaker ID
+speaker_id: PERSON_1
+best_candidate: PERSON_1
+score: 0.6724
+margin: 0.3332
+scores:
+  PERSON_1: 0.6724
+  PERSON_2: 0.3392
+  PERSON_3: 0.2851
+threshold: 0.65
+min_margin: 0.05
+calibrated: false
+processing_ms: 518.2
+device: dolgozo
+sample_id: 304895770ffebc12c677
+last_speak: '2026-12-27T10:18:39.650865+00:00'
+sample_retained: true
+model_id: campplus_pooling_fix
+bundle_id: campplus_pooling_fix-run-20261219T151001Z-4c3ee6edad9c-c09e9a6c357885bf3bc4768adfa33164c357b17d7a0e2f1e4f0b9eebab4409ef
+display_name: Person_1
+preferences:
+  calendar_entity: calendar.person_1
+  prefered_room: work_room
+  email: person1@email.com
+  avatar: /www/SpeakerID_HA/default.jpg
+assist_satellite_entity_id: assist_satellite.dolgozo_respeaker_dolgozo_assist_segedallomas
+```
+A szenzor tartalmát nem menti el, a HA újraindítása törli az utolsó felismerés adatait.
+Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában nem küld ilyen mintát, mindenképpen szükséges a SpeakerID_HA-hoz fejlesztett saját MWW komponens használata. (lásd késöbb)
 ## Müködési modell
 ![A SpeakerID és az Assist STT párhuzamos működésének ábrája](../assets/speakerid-pipeline-hu.webp)
 
@@ -11,27 +43,90 @@ A SpeakerID a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mo
 ## Szükséges környezet
 - HAOS vagy Supervisor által kezelt Apps környezet
 - MQTT broker és HA MQTT integráció (pl. Mosquito)
-- a sattelitekhez [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges.</BR> A manifest ARM64 és AMD64 architektúrát jelöl.
+- a sattelitekhez [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges.<br/>
+
+A manifest ARM64 és AMD64 architektúrát jelöl.
 
 ## Telepítés
 ### Automatikus telepítés
-[HA App repository hozzáadása](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA) </br>
+[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
 ### Kézi telepítés
-Beállítások → Apps → Install app → Repositories, és add hozzá: URL: `https://github.com/Csernobog/SpeakerID_HA`</BR>Válaszd a LIORA SpeakerID alkalmazást, majd  telepítsd.</br>  A Supervisor helyben készíti el a szükséges az image-et. </br>
-## Az app beállítása
-állítsd be az MQTT brokert, indítsd, majd nyisd meg a webes felületet.
-Devices: válaszd ki az Assist Satellite entitást, add meg a firmware pontos X-Device-ID értékét, és engedélyezd a mintafogadást. Új telepítés alapból minden műholdat tilt. Használj betűket/számokat vagy kötőjelet, pl. `study-sat`; ebben a verzióban az aláhúzásos capture ID a fájlnév feldolgozása miatt kerülendő. A firmware végpontja `http://<HA-IP>:1824/api/speaker/sample` (konténer: 8124). POST: application/octet-stream, 16 kHz, 16 bit, mono PCM, max. 160000 bájt/5 s; X-Device-ID kötelező, X-Wake-Word opcionális. HTTP 200 = fogadás, nem helyes felismerés. 403 = tiltott eszköz. 507 = kritikus tárhely. Az Ingress kezelőfelület külön 8099-es portot használ. A fogadó portot ne tedd internetre: az eszközlista nem kriptográfiai hitelesítés.
+Beállítások → Apps → Install app → Repositories, és add hozzá: URL: `https://github.com/Csernobog/SpeakerID_HA`<br/>Frissítsd az alkalmazásokat (jobb felső gomb), majd válaszd a LIORA SpeakerID alkalmazást, és telepítsd.<br/>  A Supervisor helyben készíti el a szükséges az image-et. <br/>
 
-## Kezelőfelület és Family Descriptor
-A fejléc fülváltáskor is mutatja a futási állapotot, App Health, MQTT, modellt és utolsó felismerést, pontszámmal. HU/EN nyelv és HA téma követése; nyelvváltás előtt mentsd az űrlapot.
-- Family / Person: stabil belső ID (pl. PERSON_A), megjelenítési név, alias. UNKNOWN és FALSE_TRIGGER foglalt; hivatkozott személy törlése védett.
-- Preferences: definíció stabil kulccsal. HA entity (opcionális domain), HA area, vagy nem üres általános egy soros string (max. 2048 karakter).
-- Family / Mapping: személyhez érték rendelése; Disconnect csak a hozzárendelést bontja. Publish a HA/MQTT adatátadást szabályozza, Family sharing a későbbi kontextusfeloldás metaadata, nem jogosultság.
+## Első indítás és az app beállításai
+Sikeres telepítés után az alkalmazás a gyárilag beállított konfigurációs értékekkel indul el. (MQTT nincs beállítva!) Ezek a késöbbíekben a Configuration menüben bármikor módosíthatóak:
+- MQTT beállítások<br/> mqtt_host, mqtt_port, mqtt_user, mqtt_password, mqtt_prefix
+- Modell beállítások:<br/> threshold: felismerési küszöb, margin: elválasztási küszöb
+
+- auto_download_model: ON/OFF
+- daily_summary: ON/OFF napi összefoglaló (gyüjtött/cimkézett minták - javaslatok)
+
+- Tanítással kapcsolatos beállítások:<br/>
+-- sample_goal: tanításhoz szükséges minimális minták javasolt száma<br/>
+-- person_goal: személyenkénti minták javasolt száma tanításkor<br/>
+-- max_quota_mb: app álltal elfoglalható lemezterület ( autómatikus takarításhoz - lásd késöbb)<br/>
+-- free_reserved_mb: HA minimális szabad lemezterület megadása ( automatikus takarításhoz - lásd késöbb)<br/>
+-- unlabeled_retention_days: cimkézetlen minták megörzése napokban<br/>
+-- auto_cleanup: ON/OFF - automatikus takarítás kapcsoló - lásd késöbb<br/>
+
+- Hálózati beállítások: a minták fogadásához szükséges API port beállítása (alapértelmezett: 8124).<br/>
+
+A módosítások minden esetben újraindítják az app-ot, a mentés után.
+### A mintagyüjtő API 
+A firmware végpontja `http://<HA-IP>:1824/api/speaker/sample` (konténer: 8124).<br/>
+POST: application/octet-stream, 16 kHz, 16 bit, mono PCM, max. 160000 bájt/5 s; X-Device-ID kötelező, X-Wake-Word opcionális. <br/>
+Az App log állományában látható üzenetek:<br/>
+  - HTTP 200 = sikeres, csak fogadási status<br/>
+  - 403 = tiltott eszköz<br/>
+  - 507 = kritikus tárhely<br/>
+
+Az Ingress kezelőfelület külön 8099-es portot használ. <br/>
+**A fogadó portot ne tedd internetre: az eszközlista megadása nem egyenlő kriptográfiai hitelesítéssel.**
+
+## Kezelőfelület
+A kezelőfelület a app Open Web UI gombjának megnyomásával érhető el.<br/>
+KÉP<br/>
+A felső rész a fejléc, amely minden állapotban látható és a következő adatokat tartalmazza:</BR> Működési állapotot, App állapot, Modell, MQTT állapot
+Alatta az utolsó felismert személy azonosítója pontszámmal - vagy UNKNOWN, az utosló mintát beküldő eszköz azonosítója, és a felismerés időtartama</> HU/EN nyelv és HA téma követése; nyelvváltás előtt mentsd az űrlapot.
+#### Az App működési állapotai:<br/>
+- SETUP_REQUIRED - nincs engedélyezett műhold, nincs mintagyűjtés <br/>
+- COLLECTING - mintagyüjtés müködik,nincsenek személyek megadva<br/>
+- MAPPING_AVAILABLE - minták cimkézése müködik, nincs tanított profil<br/>
+- FULL_CONTEXT - működő felismerés.<br/>
+#### Az App egészségi állapotai:<br/>
+- NORMAL: Mintamentés és felismerés normál módon<br/>
+- WARNING: Ugyanaz a működés, de HA figyelmeztetés. A WAV-kvóta 80%-ánál vagy a szabad tartalék kétszeresét elérve<br/>
+- PROTECTED: Tartós mintagyűjtés leáll. Tanított motorral ideiglenes WAV-ból felismerhet; Az új mintákat automatikusan törli a felsimerés után  Új modellműveletek tiltottak (Letöltés, váltás, tanitás). Takarítás lehetséges<br/>
+- CRITICAL: Új felvétel és felismerés is elutasítva (HTTP 507). Takarítás lehetséges<br/>
+
+### A Menü egyes elemei:
+### Család
+A család menüpont további két menüpontot tartalmaz:
+#### Személy
+Azon személyek létrehozása, akiket az Appnak meg kell majd ismernie hang alapján, az elhangzott ébresztőszó használatakor<br/>
+
+**Internal_ID**: belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni)<br/>
+**New identifier** - új egyedi azonosító<br/>
+**Display name** - képernyőn megjelenő név<br/>
+**Forms of address**: - megszólítás (több is lehet vesszővel elválasztva)<br/>
+**Delete** - Azonosító törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább.<br/>
+**Save** - Mentés<br/>
+#### Összerendelés
+Személyes preferenciák megadása, amiket sikeres felismerés esetén a rendszer publikál a felismerő szenzorban. További leírást lásd a következő részben.
+### Preferenciák
+A rendszer sikeres felismerés esetén képes egyénileg engedélyezett preferenciák továbbítására is. Ilyen lehet például személyes HA entitás (naptár,lámpa stb), egy személyes HA helyiség, vagy közvetlenül a HA-ból nem kiolvasható érték, melyet string formában kezelünk max. 2048 karakterig (email cím, profilkép stb.) Ezek alapján a felhasználó teljesen szabad kezet kap, a sikeres felismerés utáni folyamatainak felépítésében. Lásd pl. Szakácskönyv - Naptár automatizmus<br\>
+KÉP<br/>
+
+### Eszközök
+KÉP<br/>
 - Devices: felderítés, azonosító, engedélyezés.
+### Modell
+KÉP<br/>
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
+### Szolgáltatások
+KÉP<br/>
 - Services: önálló Family Descriptor, mintatár, export, takarítás.
 
-Életciklus: SETUP_REQUIRED (nincs engedélyezett műhold), COLLECTING (nincs személy), MAPPING_AVAILABLE (nincs működő felismerési profil), FULL_CONTEXT (engedélyezett műhold, személyek, működő felismerés). MQTT állapota ettől független.
 
 ## Hangminták és tanítás
 A mintákat természetes használat közben gyűjtsd, hallgasd vissza és címkézd a Model / Labeling oldalon. UNKNOWN és FALSE_TRIGGER nem pozitív tanító személy. Alapértelmezett cél 30 összes és 10 személyenként, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
