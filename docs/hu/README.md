@@ -54,7 +54,7 @@ A manifest ARM64 és AMD64 architektúrát jelöl.
 Beállítások → Apps → Install app → Repositories, és add hozzá: URL: `https://github.com/Csernobog/SpeakerID_HA`<br/>Frissítsd az alkalmazásokat (jobb felső gomb), majd válaszd a LIORA SpeakerID alkalmazást, és telepítsd.<br/>  A Supervisor helyben készíti el a szükséges az image-et. <br/>
 
 ## Első indítás és az app beállításai
-![LIORA SpeakerID – applikáció](../assets/speakerid-Aoo.webp)
+![LIORA SpeakerID – App](../assets/speakerid_App.webp)
 Sikeres telepítés után az alkalmazás a gyárilag beállított konfigurációs értékekkel indul el. (MQTT nincs beállítva!) Ezek a késöbbíekben a Configuration menüben bármikor módosíthatóak:
 - MQTT beállítások<br/> mqtt_host, mqtt_port, mqtt_user, mqtt_password, mqtt_prefix
 - Modell beállítások:<br/> threshold: felismerési küszöb, margin: elválasztási küszöb
@@ -86,7 +86,7 @@ Az Ingress kezelőfelület külön 8099-es portot használ. <br/>
 
 ## Kezelőfelület
 A kezelőfelület a app Open Web UI gombjának megnyomásával érhető el.<br/>
-KÉP<br/>
+![LIORA SpeakerID – Header](../assets/speakerid_Header.webp)
 A felső rész a fejléc, amely minden állapotban látható és a következő adatokat tartalmazza:</BR> Működési állapotot, App állapot, Modell, MQTT állapot
 Alatta az utolsó felismert személy azonosítója pontszámmal - vagy UNKNOWN, az utosló mintát beküldő eszköz azonosítója, és a felismerés időtartama</> HU/EN nyelv és HA téma követése; nyelvváltás előtt mentsd az űrlapot.
 #### Az App működési állapotai:<br/>
