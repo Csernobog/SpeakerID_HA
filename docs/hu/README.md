@@ -109,18 +109,20 @@ More info gomb a rendszer müködési paramétereiről ad bővebb tájékozatás
 A család menüpont további két menüpontot tartalmaz:
 #### Személy
 Azon személyek létrehozása, akiket az Appnak meg kell majd ismernie hang alapján, az elhangzott ébresztőszó használatakor<br/>
-![LIORA SpeakerID – Family](../assets/speakerid_Family.webp)
-**Internal_ID**: belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni)<br/>
-**New identifier** - új egyedi azonosító<br/>
-**Display name** - képernyőn megjelenő név<br/>
-**Forms of address**: - megszólítás (több is lehet vesszővel elválasztva)<br/>
-**Delete** - Azonosító törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább.<br/>
-**Save** - Mentés<br/>
+![LIORA SpeakerID – Family](../assets/speakerid_Family1.webp)
+| Mező | Jelentés |
+| --- | --- |
+|**Internal_ID**| belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni) |
+|**New identifier**| új egyedi azonosító |
+|**Display name**| képernyőn megjelenő név |
+|**Forms of address**| megszólítás (több is lehet vesszővel elválasztva)|
+|**Delete**| Azonosító törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább|
+|**Save**|  Mentés |
 #### Összerendelés
 Személyes preferenciák megadása, amiket sikeres felismerés esetén a rendszer publikál a felismerő szenzorban. További leírást lásd a következő részben.
 ### Preferenciák
 A rendszer sikeres felismerés esetén képes egyénileg engedélyezett preferenciák továbbítására is. Ilyen lehet például személyes HA entitás (naptár,lámpa stb), egy személyes HA helyiség, vagy közvetlenül a HA-ból nem kiolvasható érték, melyet string formában kezelünk max. 2048 karakterig (email cím, profilkép stb.) Ezek alapján a felhasználó teljesen szabad kezet kap, a sikeres felismerés utáni folyamatainak felépítésében. Lásd pl. Szakácskönyv - Naptár automatizmus<br\>
-KÉP<br/>
+![LIORA SpeakerID – Family](../assets/speakerid_Preferences.webp)
 
 ### Eszközök
 KÉP<br/>
