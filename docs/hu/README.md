@@ -87,8 +87,11 @@ Az Ingress kezelőfelület külön 8099-es portot használ. <br/>
 ## Kezelőfelület
 A kezelőfelület a app Open Web UI gombjának megnyomásával érhető el.<br/>
 ![LIORA SpeakerID – Header](../assets/speakerid_Header.webp)
-A felső rész a fejléc, amely minden állapotban látható és a következő adatokat tartalmazza:</BR> Működési állapotot, App állapot, Modell, MQTT állapot
-Alatta az utolsó felismert személy azonosítója pontszámmal - vagy UNKNOWN, az utosló mintát beküldő eszköz azonosítója, és a felismerés időtartama</> HU/EN nyelv és HA téma követése; nyelvváltás előtt mentsd az űrlapot.
+A felső rész a fejléc, amely minden állapotban látható és a következő adatokat tartalmazza:<br/> Működési állapotot, App állapot, Modell, MQTT állapot<br/>
+Alatta az utolsó felismert személy azonosítója pontszámmal - vagy UNKNOWN, az utosló mintát beküldő eszköz azonosítója, és a felismerés időtartama, valamint egy időbélyeg<br/> HU/EN nyelvváltás - előtte mentsd az űrlapot! <br/>
+More info gomb a rendszer müködési paramétereiről ad bővebb tájékozatást:
+![LIORA SpeakerID – More Info popup](../assets/speakerid_Moreinfo.webp)
+
 #### Az App működési állapotai:<br/>
 - SETUP_REQUIRED - nincs engedélyezett műhold, nincs mintagyűjtés <br/>
 - COLLECTING - mintagyüjtés müködik,nincsenek személyek megadva<br/>
