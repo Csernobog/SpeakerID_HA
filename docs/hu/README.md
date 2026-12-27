@@ -92,16 +92,20 @@ Alatta az utolsó felismert személy azonosítója pontszámmal - vagy UNKNOWN, 
 More info gomb a rendszer müködési paramétereiről ad bővebb tájékozatást:
 ![LIORA SpeakerID – More Info popup](../assets/speakerid_Moreinfo.webp)
 
-#### Az App működési állapotai:<br/>
-- SETUP_REQUIRED - nincs engedélyezett műhold, nincs mintagyűjtés <br/>
-- COLLECTING - mintagyüjtés müködik,nincsenek személyek megadva<br/>
-- MAPPING_AVAILABLE - minták cimkézése müködik, nincs tanított profil<br/>
-- FULL_CONTEXT - működő felismerés.<br/>
+#### Az App működési állapotai:<br/> 
+| Állapot | Jelentés |
+| --- | --- |
+| SETUP_REQUIRED | nincs engedélyezett műhold, nincs mintagyűjtés |
+| COLLECTING | mintagyüjtés müködik,nincsenek személyek megadva |
+| MAPPING_AVAILABLE | minták cimkézése müködik, nincs tanított profil |
+| FULL_CONTEXT | működő felismerés |
 #### Az App egészségi állapotai:<br/>
-- NORMAL: Mintamentés és felismerés normál módon<br/>
-- WARNING: Ugyanaz a működés, de HA figyelmeztetés. A WAV-kvóta 80%-ánál vagy a szabad tartalék kétszeresét elérve<br/>
-- PROTECTED: Tartós mintagyűjtés leáll. Tanított motorral ideiglenes WAV-ból felismerhet; Az új mintákat automatikusan törli a felsimerés után  Új modellműveletek tiltottak (Letöltés, váltás, tanitás). Takarítás lehetséges<br/>
-- CRITICAL: Új felvétel és felismerés is elutasítva (HTTP 507). Takarítás lehetséges<br/>
+| Állapot | Jelentés |
+| --- | --- |
+| NORMAL | Mintamentés és felismerés normál módon<br/>
+| WARNING | Ugyanaz a működés, de HA figyelmeztetés. A WAV-kvóta 80%-ánál vagy a szabad tartalék kétszeresét elérve<br/>
+| PROTECTED | Tartós mintagyűjtés leáll. Tanított motorral ideiglenes WAV-ból felismerhet; Az új mintákat automatikusan törli a felsimerés után  Új modellműveletek tiltottak (Letöltés, váltás, tanitás). Takarítás lehetséges<br/>
+| CRITICAL | Új felvétel és felismerés is elutasítva (HTTP 507). Takarítás lehetséges |
 
 ### A Menü egyes elemei:
 ### Család
@@ -116,14 +120,24 @@ Azon személyek létrehozása, akiket az Appnak meg kell majd ismernie hang alap
 |**New identifier**| új egyedi azonosító |
 |**Display name**| képernyőn megjelenő név |
 |**Forms of address**| megszólítás (több is lehet vesszővel elválasztva)|
-|**Delete**| Azonosító törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább|
+|**Delete**| Személy törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább|
 |**Save**|  Mentés |
 #### Összerendelés
 Személyes preferenciák megadása, amiket sikeres felismerés esetén a rendszer publikál a felismerő szenzorban. További leírást lásd a következő részben.
 ### Preferenciák
 A rendszer sikeres felismerés esetén képes egyénileg engedélyezett preferenciák továbbítására is. Ilyen lehet például személyes HA entitás (naptár,lámpa stb), egy személyes HA helyiség, vagy közvetlenül a HA-ból nem kiolvasható érték, melyet string formában kezelünk max. 2048 karakterig (email cím, profilkép stb.) Ezek alapján a felhasználó teljesen szabad kezet kap, a sikeres felismerés utáni folyamatainak felépítésében. Lásd pl. Szakácskönyv - Naptár automatizmus<br\>
 ![LIORA SpeakerID – Family](../assets/speakerid_Preferences.webp)
-
+| Mező | Jelentés |
+| --- | --- |
+|**Preference key**| belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni) |
+|**Label**| új egyedi azonosító |
+|**Target type**| HA entitás, HA hely, vagy string |
+|**Description**| Preferencia rövid leírása|
+|**Notes**| Megjegyzés|
+|**Entity domain**| opcionális HA entitás domain. pl. light, switch stb. Személyes összerendeléskor felhozza az összes ide tartozó entitást
+|**Publish to automation**| Preferencia publikálása a HA family_preferences szenzorba.
+|**Delete**| Preferencia törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább|
+|**Save**|  Mentés |
 ### Eszközök
 KÉP<br/>
 - Devices: felderítés, azonosító, engedélyezés.
@@ -185,7 +199,7 @@ Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megneve
 - Ne publikálj hangfájlt, címkefájlt, biometrikus profilt, tokeneket vagy jelszavakat. A mentéseket és exportokat kezeld privátként!
 - Felvételről visszajátszott hang, téves felismerés vagy későn érkező MQTT-adat félrevezetheti a rendszert. **Ajtónyitást, vásárlást, riasztó kikapcsolását és bizalmas adatokhoz hozzáférést ne engedélyezz pusztán SpeakerID alapján.**
 ## Hibajelentés
-A fejlesztés során igyekeztem minden lehetséges tesztelést elvégezni, dde lehetnek hibák. A hiba bejelentéséhez mindenképpen add meg az alábbi adatokat: appverzió, architektúra, HA/ESPHome verzió, reprodukciós lépések, várt és tényleges eredmény, anonimizált naplórészlet. Ne csatolj privát hangmintát vagy hitelesítő adatot. A hiba jelenése korlátozódjon a SpeakerID_HA hibáira, saját automatizmusok “miért nem  müködik” jellegű hibáit kérlek ne posztold.
+A fejlesztés során igyekeztem minden lehetséges tesztelést elvégezni, de lehetnek hibák. A hiba bejelentéséhez mindenképpen add meg az alábbi adatokat: appverzió, architektúra, HA/ESPHome verzió, reprodukciós lépések, várt és tényleges eredmény, anonimizált naplórészlet. Ne csatolj privát hangmintát vagy hitelesítő adatot. A hiba jelenése korlátozódjon a SpeakerID_HA hibáira, saját automatizmusok “miért nem  müködik” jellegű hibáit kérlek ne posztold.
 
 
 [Kiadási tesztek](../RELEASE-TEST.md) · [EN](../en/README.md)
