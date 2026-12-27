@@ -151,16 +151,17 @@ Az Assist és SpeakerID_HA futása párhuzamos és a felismerés - méréseim sz
 #### Példa: személyre szabott megszólítás
 
 #### Példa: "Mi van a naptáramban?"
-Hozd létre a calendar_entity típusú definíciót calendar domainnel, kapcsold be a publikálást, és rendelj személyenként eltérő, nem érzékeny tesztnaptárat. A melléklet Gitben rögzített YAML példája a trigger.satellite_id alapján pontosan egy egyező szenzort keres, egyszer olvassa ki annak attribútumait, ellenőrzi a forrást, a 15 másodperces frissességi ablakot és a naptár meglétét, majd lekéri a mai eseményeket
+Hozd létre a calendar_entity típusú definíciót calendar domainnel, kapcsold be a publikálást, és rendelj a személyekhez naptárat. A melléklet Gitben rögzített YAML példája a trigger.satellite_id alapján pontosan egy egyező szenzort keres, egyszer olvassa ki annak attribútumait, ellenőrzi a forrást, a 15 másodperces frissességi ablakot és a naptár meglétét, majd lekéri az aktuális napi eseményeket és szöveges formában hallhatóan felsorolja azokat.
 [Naptáras példa](../../speakerid_ha/examples/automation_calendar.yaml): 
-
-Önálló lekérdezéshez Services / Standalone HA access bekapcsolása (alapból ki), a definíció Publish kapcsolója és hozzárendelés szükséges. A Family Descriptor szenzor persons attribútumából olvasható:
+#### Példa: Preferences lekérdezése SpeakerID_HA-tól független más autómatizmusokban
+Az önálló lekérdezéshez Services / Standalone HA access bekapcsolása (alapból ki),és a definíció Publish kapcsolója és hozzárendelés szükséges.
+A telepített APP létrehoz egy sensor.speakerid_ha_family_descriptor -t, melynek állapotai:  ready, disabled, error. A Standalone HA access kikapcsolása nem törli a HA előzményeket és nem állítja le a műholdankénti felismerést, csak a sensor nem frissíti magát.  A nem retained adatok időszakosan frissülnek, és 60 s után lejárnak.
+Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megnevezése)  olvasása family_descriptorból JINJA-val:
 ```jinja
 {% set entity = 'sensor.speakerid_ha_family_descriptor' %}
 {% set persons = (state_attr(entity, 'persons') or {}) if is_state(entity, 'ready') else {} %}
 {{ persons.get('PERSON_A', {}).get('favorite_radio', '') }}
 ```
-Állapotok ready, disabled, error. A nem retained adat időszakosan frissül, 60 s után lejár. A kikapcsolás nem törli a HA előzményeket és nem állítja le a műholdankénti kontextust. Ne publikálj titkokat.
 
 
 ## Hibakezelés
