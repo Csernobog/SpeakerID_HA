@@ -129,17 +129,28 @@ A rendszer sikeres felismerés esetén képes egyénileg engedélyezett preferen
 ![LIORA SpeakerID – Family](../assets/speakerid_Preferences.webp)
 | Mező | Jelentés |
 | --- | --- |
-|**Preference key**| belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni) |
-|**Label**| új egyedi azonosító |
-|**Target type**| HA entitás, HA hely, vagy string |
-|**Description**| Preferencia rövid leírása|
-|**Notes**| Megjegyzés|
-|**Entity domain**| opcionális HA entitás domain. pl. light, switch stb. Személyes összerendeléskor felhozza az összes ide tartozó entitást
-|**Publish to automation**| Preferencia publikálása a HA family_preferences szenzorba.
-|**Delete**| Preferencia törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább|
-|**Save**|  Mentés |
-A létrehozott  preferenciákat a már fentebb említett Család - Összerendelés menüpontban tudjuk személyekhez kapcolni, és itt lehet az értéket is beállítani.
-![LIORA SpeakerID – Family](../assets/speakerid_Preferences_mapping.webp)****
+| **Preference key**| belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni) |
+| **Label** | új egyedi azonosító |
+| **Target type** | HA entitás, HA hely, vagy string |
+| **Description** | Preferencia rövid leírása |
+| **Notes** | Megjegyzés |
+| **Entity domain** | opcionális HA entitás domain. pl. light, switch stb. Személyes összerendeléskor felhozza az összes ide tartozó entitást |
+| **Publish to automation** | Preferencia publikálása a HA family_preferences szenzorba. |
+| **Delete** | Preferencia törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább |
+| **Save** |  Mentés |<br/>
+
+A létrehozott  preferenciákat a már fentebb említett Család - Összerendelés menüpontban tudjuk személyekhez kapcsolni, és itt lehet az értéket is beállítani.
+![LIORA SpeakerID – Family](../assets/speakerid_Preferences_mapping.webp)
+| Mező | Jelentés |
+| --- | --- |
+| Person | LISTA - kiválaszott személy azonosítója |
+| Preference key | LISTA - Preferencia azonosító |
+| HA target or String Label | **Itt válaszd ki vagy add meg a preferencia értékét** |
+| Personal Note | Személyes megjegyzés |
+| Share width family | Preferencia megosztása a családdal  - késöbbi tervezett fejlesztés (name-based-resolution: person1 ask person2 calendar events) |
+| Connect | Preferencia és Személy összekapcsolása (Save, Edit&Save) |
+| Disconnect | Preferencia és Személy kapcsolatának bontása - a preferenciát az adott személy nem publikálja felismeréskor |
+| Person details | Popup ablak a kiválasztott személy összes beállított preferenciájával |
 ### Eszközök
 KÉP<br/>
 - Devices: felderítés, azonosító, engedélyezés.
