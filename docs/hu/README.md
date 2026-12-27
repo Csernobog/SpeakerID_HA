@@ -54,6 +54,7 @@ A manifest ARM64 és AMD64 architektúrát jelöl.
 Beállítások → Apps → Install app → Repositories, és add hozzá: URL: `https://github.com/Csernobog/SpeakerID_HA`<br/>Frissítsd az alkalmazásokat (jobb felső gomb), majd válaszd a LIORA SpeakerID alkalmazást, és telepítsd.<br/>  A Supervisor helyben készíti el a szükséges az image-et. <br/>
 
 ## Első indítás és az app beállításai
+![LIORA SpeakerID – applikáció](../assets/speakerid-Aoo.webp)
 Sikeres telepítés után az alkalmazás a gyárilag beállított konfigurációs értékekkel indul el. (MQTT nincs beállítva!) Ezek a késöbbíekben a Configuration menüben bármikor módosíthatóak:
 - MQTT beállítások<br/> mqtt_host, mqtt_port, mqtt_user, mqtt_password, mqtt_prefix
 - Modell beállítások:<br/> threshold: felismerési küszöb, margin: elválasztási küszöb
