@@ -3,18 +3,23 @@
 ![LIORA SpeakerID – személyre szabott hangasszisztens, szemléltető példa](../assets/speakerid-header.webp)
 
 ## Rendszerfelépítés
-A SpeakerID a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre. 
-A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerést és az engedélyezetten publikált preferenciákat. Nincs szükség külső LLM-re. Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában nem küld ilyen mintát, mindenképpen szükséges a SpeakerID_HA-hoz fejlesztett saját MWW komponens használata. (lásd késöbb)
-
+A SpeakerID a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre.<br/> A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerés eredményét, és az engedélyezetten publikálandó preferenciákat - nincs szükség külső LLM-re.<br/> Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában nem küld ilyen mintát, mindenképpen szükséges a SpeakerID_HA-hoz fejlesztett saját MWW komponens használata. (lásd késöbb)
+## Müködési modell
 ![A SpeakerID és az Assist STT párhuzamos működésének ábrája](../assets/speakerid-pipeline-hu.webp)
 
 *A párhuzamos feldolgozás szemléltetése. A SpeakerID a rövid ébresztési hangmintát elemzi; az Assist STT a kérés hanganyagát írja át szöveggé, a parancs értelmezése a következő lépésben történik. A SpeakerID nem blokkolja az Assist működését, eredménye később is érkezhet, vagy UNKNOWN lehet.*
+## Szükséges környezet
+- HAOS vagy Supervisor által kezelt Apps környezet
+- MQTT broker és HA MQTT integráció (pl. Mosquito)
+- a sattelitekhez [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges.</BR> A manifest ARM64 és AMD64 architektúrát jelöl.
 
-HAOS vagy Supervisor által kezelt Apps környezet, MQTT broker és HA MQTT integráció, illetve [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges. A manifest ARM64 és AMD64 architektúrát jelöl; tiszta Git-telepítésük még tesztelendő.
-
-## Telepítés és első indítás
-[HA App repository hozzáadása](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA) vagy Beállítások → Apps → Install app → Repositories, URL: `https://github.com/Csernobog/SpeakerID_HA`. Válaszd a LIORA SpeakerID alkalmazást, telepítsd, állítsd be az MQTT brokert, indítsd, majd nyisd meg a webes felületet. A Supervisor helyben készíti az image-et. Először izolált tesztrendszeren próbáld.
-
+## Telepítés
+### Automatikus telepítés
+[HA App repository hozzáadása](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA) </br>
+### Kézi telepítés
+Beállítások → Apps → Install app → Repositories, és add hozzá: URL: `https://github.com/Csernobog/SpeakerID_HA`</BR>Válaszd a LIORA SpeakerID alkalmazást, majd  telepítsd.</br>  A Supervisor helyben készíti el a szükséges az image-et. </br>
+## Az app beállítása
+állítsd be az MQTT brokert, indítsd, majd nyisd meg a webes felületet.
 Devices: válaszd ki az Assist Satellite entitást, add meg a firmware pontos X-Device-ID értékét, és engedélyezd a mintafogadást. Új telepítés alapból minden műholdat tilt. Használj betűket/számokat vagy kötőjelet, pl. `study-sat`; ebben a verzióban az aláhúzásos capture ID a fájlnév feldolgozása miatt kerülendő. A firmware végpontja `http://<HA-IP>:1824/api/speaker/sample` (konténer: 8124). POST: application/octet-stream, 16 kHz, 16 bit, mono PCM, max. 160000 bájt/5 s; X-Device-ID kötelező, X-Wake-Word opcionális. HTTP 200 = fogadás, nem helyes felismerés. 403 = tiltott eszköz. 507 = kritikus tárhely. Az Ingress kezelőfelület külön 8099-es portot használ. A fogadó portot ne tedd internetre: az eszközlista nem kriptográfiai hitelesítés.
 
 ## Kezelőfelület és Family Descriptor
