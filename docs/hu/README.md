@@ -43,7 +43,7 @@ Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában n
 ## Szükséges környezet
 - HAOS vagy Supervisor által kezelt Apps környezet
 - MQTT broker és HA MQTT integráció (pl. Mosquito)
-- a sattelitekhez [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges.<br/>
+- a satelitekhez [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges.<br/>
 
 A manifest ARM64 és AMD64 architektúrát jelöl.
 
@@ -105,10 +105,11 @@ More info gomb a rendszer müködési paramétereiről ad bővebb tájékozatás
 
 ### A Menü egyes elemei:
 ### Család
+
 A család menüpont további két menüpontot tartalmaz:
 #### Személy
 Azon személyek létrehozása, akiket az Appnak meg kell majd ismernie hang alapján, az elhangzott ébresztőszó használatakor<br/>
-
+![LIORA SpeakerID – Family](../assets/speakerid_Family.webp)
 **Internal_ID**: belső azonosító - LISTA elem (üres választása esetén új elemet lehet létrehozni)<br/>
 **New identifier** - új egyedi azonosító<br/>
 **Display name** - képernyőn megjelenő név<br/>
