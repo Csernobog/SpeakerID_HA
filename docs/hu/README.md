@@ -148,7 +148,7 @@ _A két tanítási mód összehasonlítása_<br/>
 A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni a Setup menüpont alatt.
 
 #### Compare
-
+![LIORA SpeakerID – App](../assets/speakerid_Compare1.webp)
 #### Setup
 
 #### Javasolt betanítási folyamat
