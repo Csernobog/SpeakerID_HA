@@ -231,7 +231,7 @@ threshold: 0.65
 min_margin: 0.05
 calibrated: false
 processing_ms: 518.2
-device: dolgozo
+device: studysat
 sample_id: 304895770ffebc12c677
 last_speak: '2026-12-27T10:18:39.650865+00:00'
 sample_retained: true
