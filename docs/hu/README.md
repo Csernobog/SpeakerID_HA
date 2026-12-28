@@ -3,38 +3,7 @@
 ![LIORA SpeakerID – személyre szabott hangasszisztens, szemléltető példa](../assets/speakerid-header.webp)
 
 ## Rendszerfelépítés
-A SpeakerID_HA a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre.<br/> A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerés eredményét, és az engedélyezetten publikálandó preferenciákat - nincs szükség külső LLM-re. A felismerés eredményét a satelit eszköz saját feilsmerő szenzorjában publikálja:<br/>
-pl. <a name="sensorlink">sensor.dolgozo_speakerid_ha_speaker_id</a> tartalma sikeres felismerés után:
-```
-icon: mdi:account-voice
-friendly_name: dolgozo SpeakerID HA Speaker ID
-speaker_id: PERSON_1
-best_candidate: PERSON_1
-score: 0.6724
-margin: 0.3332
-scores:
-  PERSON_1: 0.6724
-  PERSON_2: 0.3392
-  PERSON_3: 0.2851
-threshold: 0.65
-min_margin: 0.05
-calibrated: false
-processing_ms: 518.2
-device: dolgozo
-sample_id: 304895770ffebc12c677
-last_speak: '2026-12-27T10:18:39.650865+00:00'
-sample_retained: true
-model_id: campplus_pooling_fix
-bundle_id: campplus_pooling_fix-run-20261219T151001Z-4c3ee6edad9c-c09e9a6c357885bf3bc4768adfa33164c357b17d7a0e2f1e4f0b9eebab4409ef
-display_name: Person_1
-preferences:
-  calendar_entity: calendar.person_1
-  prefered_room: work_room
-  email: person1@email.com
-  avatar: /www/SpeakerID_HA/default.jpg
-assist_satellite_entity_id: assist_satellite.dolgozo_respeaker_dolgozo_assist_segedallomas
-```
-A szenzor tartalmát nem menti el, a HA újraindítása törli az utolsó felismerés adatait.
+A SpeakerID_HA a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre.<br/> A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerés eredményét, és az engedélyezetten publikálandó preferenciákat - nincs szükség külső LLM-re. A felismerés eredményét a satelit eszköz saját feilsmerő szenzorjában publikálja. A szenzor tartalmát nem menti el, a HA újraindítása törli az utolsó felismerés adatait.<br/>
 Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában nem küld ilyen mintát, mindenképpen szükséges a SpeakerID_HA-hoz fejlesztett saját MWW komponens használata. (lásd késöbb)
 ## Müködési modell
 ![A SpeakerID és az Assist STT párhuzamos működésének ábrája](../assets/speakerid-pipeline-hu.webp)
@@ -224,7 +193,7 @@ Mi kerül az exportba:<br/>
 # Merge into existing sections; replace host, capture ID and MWW ID as required.
 substitutions:
   speaker_id_url: "http://HA_IP:1824/api/speaker/sample"
-  speaker_id_device: "study-sat"
+  speaker_id_device: "studysat"
 
 external_components:
   - source:
@@ -246,7 +215,36 @@ esphome:
           );
 ```
 ### HA automatizmusok
-A SpeakerID_HA műholdanként egy MQTT Discovery szenzort tesz elérhetővé. Az entitás neve HA-tól függhet, például [sensor.dolgozo_speakerid_ha_speaker_id](#sensorlink). A szenzor állapota a speaker_id; az attribútumok a felismerési eseményből származnak.
+A SpeakerID_HA műholdanként egy MQTT Discovery szenzort tesz elérhetővé. Az entitás neve HA-tól függhet, például sensor.studysat_speakerid_ha_speaker_id. A szenzor állapota a speaker_id; az attribútumok a felismerési eseményből származnak.
+```
+icon: mdi:account-voice
+friendly_name: studysat SpeakerID HA Speaker ID
+speaker_id: PERSON_1
+best_candidate: PERSON_1
+score: 0.6724
+margin: 0.3332
+scores:
+  PERSON_1: 0.6724
+  PERSON_2: 0.3392
+  PERSON_3: 0.2851
+threshold: 0.65
+min_margin: 0.05
+calibrated: false
+processing_ms: 518.2
+device: dolgozo
+sample_id: 304895770ffebc12c677
+last_speak: '2026-12-27T10:18:39.650865+00:00'
+sample_retained: true
+model_id: campplus_pooling_fix
+bundle_id: campplus_pooling_fix-run-20261219T151001Z-4c3ee6edad9c-c09e9a6c357885bf3bc4768adfa33164c357b17d7a0e2f1e4f0b9eebab4409ef
+display_name: Person_1
+preferences:
+  calendar_entity: calendar.person_1
+  prefered_room: work_room
+  email: person1@email.com
+  avatar: /www/SpeakerID_HA/default.jpg
+assist_satellite_entity_id: assist_satellite.studysat_respeaker_studysat_assist_segedallomas
+```
 | Attribútum | Jelentés |
 | --- | --- |
 |speaker_id / best_candidate|	Elfogadott személy ID vagy UNKNOWN; a legjobb jelölt még nem elfogadott személy.|
