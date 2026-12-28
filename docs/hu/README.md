@@ -122,9 +122,23 @@ Save - a változtatások elmentése
 ![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
 #### Labeling
 Az elmentett minták visszahallgatására és személyhez rendelésére szolgál. Az Unknown és False Trigger minta nem pozitív tanító személyt jelöl. False Trigger lehet egy ébresztőszó szándékolt kimondása nélküli satelit indulás pl. TVben hallott szöveg miatt. Az egyes minták saját megjegyzéssel is elláthatóak, a három pontra kattintva egyesével letölthetőek.<br/>
-A felső Filter segítségével szürhetünk a minták között, ellenőrizhetjük pl. egy adott személyhez tartozó minták számát, vagy a cimkézettlen minták számát.
+A felső Filter segítségével szürhetünk a minták között, ellenőrizhetjük pl. egy adott személyhez tartozó minták számát, vagy a cimkézettlen minták számát.<br/>
+A konfigurációban beállított minimum mintaszám feltételek elérésekor a rendszer üzenetet küld a cimkézés és tanítás megkezdésére. 
 #### Train
 ![LIORA SpeakerID – App](../assets/speakerid_Model_Train.webp)
+Shared Comparsion Plan<br/>
+Egy összehasonlítási terv készíthető, amivel a későbbiekben ujratanított modell, vagy másik modell használata esetén a tanítás eredménye lemérhető.<br/>
+A Shared Comparison Plan létrehozása opcionális. Amennyiben a felhasználó nem kíván különböző modelleket objektíven összehasonlítani, a tanítás az összes címkézett személyminta felhasználásával is elvégezhető. Ebben az esetben nem áll rendelkezésre független tesztadatkészlet a felismerési pontosság méréséhez.<br/>
+**A két tanítási mód**<br/>
+| Tulajdonság | Comparison Plan nélkül | Comparison Plannel |
+| --- | --- | --- |
+| Tanítás indítható | 🟢 Igen | 🟢 Igen |
+| Felhasznált minták | Összes címkézett személyminta | Kijelölt tanítási minták |
+| Független tesztminták | 🔴 Nincsenek | 🟢 Vannak |
+| Candidate profil létrejön | 🟢 Igen | 🟢 Igen |
+| Objektív modell-összehasonlítás | 🔴 Nem biztosított | 🟢 Azonos adatkészleten |
+| Aktív felismerés változatlan marad | 🟢 Igen | 🟢 Igen |
+
 **Javasolt betanítási folyamat**
 
 1.	Model / Setup: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.<br/>
