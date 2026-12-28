@@ -283,7 +283,7 @@ Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megneve
 | Nincs MQTT-szenzor | Broker cím/port/hitelesítés, MQTT integráció, kapcsolati állapot, Discovery; ébreszd újra a műholdat. |
 | Hiányzó preferencia | A személy, a hozzárendelés, a definíció Publish kapcsolója, aktuális felismerés és cél entitás/terület létezése.|
 | Modellhiba/ HASH eltérés | Csak ellenőrzött modell és hozzá illeszkedő profil használható. Ne írd felül az ellenőrzést; szükség esetén állítsd vissza az előző párt. |
-| Betellt a mintatár | Ellenőrizd: Services: quota, fizikai szabad hely, védett minták. Exportálás és jóváhagyott takarítás; ne töröld kézzel a hivatkozott fájlokat. |
+| Betellt a mintatár | Services: quota, fizikai szabad hely, védett minták. Exportálás és jóváhagyott takarítás; ne töröld kézzel a hivatkozott fájlokat. |
 ## Adatvédelem és biztonság
 - A hangminták, profilok, embeddingek és személyes preferenciák bizalmasak lehetnek. A háztartás tagjait tájékoztasd a mintagyűjtésről; vendégeknél is számolj adatkezeléssel
 - Ne publikálj hangfájlt, címkefájlt, biometrikus profilt, tokeneket vagy jelszavakat. A mentéseket és exportokat kezeld privátként!
