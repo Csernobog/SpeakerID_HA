@@ -171,13 +171,13 @@ Save - a változtatások elmentése
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
 
 #### Javasolt betanítási folyamat
-- A mintákat természetes használat közben gyűjtsd össze, lehetőleg a satelithez képest eltérő helyről kimondott ébresztő szóval. Ha türelmetlen vagy ülj le elé és ébreszd fel 10x :)<br/>
+- A mintákat természetes használat közben gyűjtsd össze, lehetőleg a satelithez képest eltérő helyről kimondott ébresztő szóval. Ha türelmetlen vagy ülj le elé, és ébreszd fel 10x :)<br/>
 - Több eszköz esetén ismételd meg a "mintaadást" mivel az egyes eszközök audio beállításai eltérhetnek egymástól.</br>
 - Hallgasd vissza a mintákat és címkézd őket a Model / Labeling oldalon. Az UNKNOWN és FALSE_TRIGGER minta nem pozitív tanító személy fog jelölni.
-- Gyüjtsd a mintákat az alapértelmezett cél eléréséig: 30 összes és 10 személyenkénti minta, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
+- Gyűjtsd a mintákat az alapértelmezett cél eléréséig: 30 összes és 10 személyenkénti minta, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
 - Szükség esetén szerezz be újabb modelt Model / Setup menüpontban
-- Tanítsd be a modelt és használd a betanított értékekkel. A használat során látni fogod, a modell mennyire képes felismerni az adott beszélőt, igy a kevésbé felismert beszélőt késöbb célzott mintavétellel segítheted, akár eszköz specifikusan is.
-- Tanítsd újra a modelt amikor úgy gondolod. Az ujra tanítás során a meglévő tanítási beállítások mentésre kerülnek és megörződnek. Hasonlítsd össze a két model eredményét, és jobb felismerés esetén aktiváld az új tanítást.
+- Tanítsd be a modelt és használd a betanított értékekkel. A használat során látni fogod, a modell mennyire képes felismerni az adott személyt, igy a kevésbé felismert beszélőt később célzott mintavétellel segítheted, akár eszköz specifikusan is.
+- Tanítsd újra a modelt amikor úgy gondolod. Az újra-tanítás során a meglévő tanítási beállítások mentésre kerülnek és megörződnek. Hasonlítsd össze a két model eredményét, és jobb felismerés esetén aktiváld az új tanítást.
 
 ### Szolgáltatások
 ![LIORA SpeakerID – App](../assets/speakerid_Services.webp)
