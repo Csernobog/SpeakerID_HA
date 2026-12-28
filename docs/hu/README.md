@@ -122,9 +122,8 @@ Save - a változtatások elmentése
 ![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
 
-#### Javasolt betanítási folyamat
+#### **Javasolt betanítási folyamat**
 
-**Modell beszerzése és tanítás**
 1.	Model / Setup: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.<br/>
 2.	Model / Train: válaszd ki a telepített modellt. Indíts kézi tanítást a címkézett mintákból; összehasonlításhoz előzetesen hozz létre közös felosztási tervet és mindkét tanításnál ugyanazt használd.<br/?
 3.	A tanítás elkészíti az új profiljelöltet; az aktív felismerés nem cserélődik le. A folyamat követhető és megszakítható.<br/>
