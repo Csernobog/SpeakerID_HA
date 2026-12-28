@@ -153,8 +153,8 @@ A létrehozott  preferenciákat a már fentebb említett Család - Összerendel�
 | Person details | Popup ablak a kiválasztott személy összes beállított preferenciájával |
 ### Eszközök
 ![LIORA SpeakerID – Family](../assets/speakerid_Devices.webp)
-Az oldalon a HA alatt nyílvántartott Assist Satelitek listája, neve és állapota látható. ( A program nem csak az online sateliteket listázza, azok is megjelennek, amik regisztrálva vannak de pillanatnyilag nem elérhetőek)
-A Firmware-X-Device_ID alapértelmezésben az eszköz neve, de bármi másra megváltoztatható -  a SpeakerID_HA api ez alapján azonosítja és menti el a kapott mintákat - meg kell egyezzen az eszköz firmware-ban beállított értékkel. 
+Az oldalon a HA alatt nyílvántartott Assist Satelitek listája, neve és állapota látható. ( A program nem csak az online sateliteket listázza, azok is megjelennek, amik regisztrálva vannak de pillanatnyilag nem elérhetőek)<br/>
+A Firmware-X-Device-ID alapértelmezésben az eszköz neve, de bármi másra megváltoztatható -  a SpeakerID_HA api ez alapján azonosítja és menti el a kapott mintákat - [meg kell egyezzen az eszköz firmware-ban beállított értékkel](#firmware). 
 
 ### Modell
 KÉP<br/>
@@ -172,7 +172,7 @@ Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése.
 
 ## Szakácskönyv 
 ### Saját MWW_SpeakerID bekötése ESPHOME alatt
-
+<a name="firmware"></a>
 ```
 # ReSpeaker-dolgozo: isolated ESPHome 2026.12.1 + SpeakerID_HA
 # Base: the clean BCE 2026.12.6 reference built successfully on Lite3.
