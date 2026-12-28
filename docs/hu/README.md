@@ -10,7 +10,7 @@ Az ESPHome gyári MWW-komponensével létrehozott Assist Satellite önmagában n
 
 ## Működési modell
 
-![A SpeakerID és az Assist STT párhuzamos működésének ábrája](../assets/speakerid-pipeline-hu.webp)
+![A SpeakerID és az Assist STT párhuzamos működésének ábrája](../assets/speakerid-pipeline-en.webp)
 
 *A párhuzamos feldolgozás szemléltetése. A SpeakerID a rövid ébresztési hangmintát elemzi; az Assist STT a kérés hanganyagát írja át szöveggé, a parancs értelmezése a következő lépésben történik. A SpeakerID nem blokkolja az Assist működését, eredménye később is érkezhet, vagy `UNKNOWN` lehet.*
 
@@ -312,6 +312,14 @@ Az Ingress kezelőfelület külön 8099-es portot használ.
 ### Saját MWW_SpeakerID bekötése ESPHome alatt
 
 <a name="firmware"></a>
+
+A gyári ESPHome `micro_wake_word` (MWW) komponense az ébresztőszó felismerését végzi, de nem továbbítja annak hangmintáját a SpeakerID_HA számára. Ezért szükséges a saját `micro_wake_word_speaker_ID` komponens használata. A komponens az ébresztéshez tartozó rövid PCM-hangmintát a normál Assist pipeline működésével párhuzamosan küldi el a SpeakerID_HA mintagyűjtő API-jára. A hangasszisztens működése nem függ a SpeakerID_HA elérhetőségétől vagy a felismerés eredményétől.
+
+A fejlesztői tesztek alapján jelenleg az ESPHome 2026.10.x, 2026.11.x és 2026.12.2 verzióihoz rendelkezünk tesztelt komponensváltozattal. Ez nem jelenti azt, hogy az adott verziócsalád minden kiadása kompatibilis, vagy hogy minden tesztelt változat már nyilvánosan elérhető. A közzétett komponensek és az ellenőrzött verziók aktuális állapotát a [kompatibilitási táblázat](../../esphome/COMPATIBILITY.md) tartalmazza.
+
+**Verziókövetés:** jegyezd fel a firmware fordításához használt pontos ESPHome-verziót, és az ahhoz illeszkedő komponens Git-hivatkozását (`ref`). Célszerű konkrét commitot vagy kiadási taget rögzíteni, a `refresh: never` beállítással. ESPHome-frissítés előtt ellenőrizd a kompatibilitást, és őrizd meg a működő firmware konfigurációját; új verzióra csak sikeres fordítás és működési teszt után válts. A HA-alkalmazás és az ESPHome-komponens verziókezelése egymástól független.
+
+Az alábbi példa egy meglévő, működő, ESPHome 2026.11.3 verziójú, PSRAM-mal rendelkező ESP32 Assist műholdhoz készült. A saját eszközödön a HA IP-címét, az eszközazonosítót és az MWW azonosítóját a firmware-edhez igazítsd.
 
 ```yaml
 # Fragment for an existing ESPHome 2026.11.3 Assist satellite (ESP32 with PSRAM).
