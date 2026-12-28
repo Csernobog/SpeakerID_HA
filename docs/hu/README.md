@@ -179,8 +179,8 @@ Cleanup preview - az automatikus takarítás állapotát mutatja, a tárban szer
 | Védett | Olyan hangminták, amelyeket a mintatár takarítási funkciója nem törölhet, függetlenül a koruktól.<br/>Ide tartoznak:<br/>- A címkével rendelkező hangminták, beleértve az UNKNOWN és FALSE_TRIGGER címkéket is.<br/>- A korábbi modell-tanításokban felhasznált minták.<br/>- A modell-összehasonlításhoz és validációhoz kijelölt minták.<br/>- Az éppen felismerési feldolgozás alatt álló minták (átmenetileg).<br/>- A nem szabványos nevű vagy nem értelmezhető rögzítési dátumú minták (elővigyázatosságból).<br/>A címke eltávolítása önmagában nem szünteti meg a védettséget, ha a mintára korábbi tanítás vagy összehasonlítás továbbra is hivatkozik.|
 | Retained unlabeled |Olyan nem védett, címkézetlen hangminták, amelyek még nem érték el a beállított megőrzési idő határát.<br/>Ezek továbbra is rendelkezésre állnak meghallgatásra, címkézésre és későbbi tanításra.<br/>Az alapértelmezett megőrzési idő 30 nap. |
 | Eligible unlabeled | Olyan címkézetlen hangminták, amelyek megőrzési ideje lejárt, és amelyekre semmilyen védelmi feltétel nem vonatkozik.<br/>Ezek kézi vagy automatikus mintatár-takarítással törölhetők. |
-
-#### Példa 30 napos megőrzési idő esetén:
+<br/>
+Példa 30 napos megőrzési idő esetén:
 
 | Hangminta | Kor | Besorolás |
 | --- | --- | --- |
