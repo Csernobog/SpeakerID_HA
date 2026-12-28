@@ -124,11 +124,13 @@ Save - a változtatások elmentése
 Az elmentett minták visszahallgatására és személyhez rendelésére szolgál. Az Unknown és False Trigger minta nem pozitív tanító személyt jelöl. False Trigger lehet egy ébresztőszó szándékolt kimondása nélküli satelit indulás pl. TVben hallott szöveg miatt. Az egyes minták saját megjegyzéssel is elláthatóak, a három pontra kattintva egyesével letölthetőek.<br/>
 A felső Filter segítségével szürhetünk a minták között, ellenőrizhetjük pl. egy adott személyhez tartozó minták számát, vagy a cimkézettlen minták számát.<br/>
 A konfigurációban beállított minimum mintaszám feltételek elérésekor a rendszer üzenetet küld a cimkézés és tanítás megkezdésére. 
+![LIORA SpeakerID – App](../assets/speakerid_Labeling_message.webp)
 #### Train
 ![LIORA SpeakerID – App](../assets/speakerid_Model_Train.webp)
 **Shared Comparsion Plan**<br/>
 Egy összehasonlítási terv készíthető, amivel a későbbiekben ujratanított modell, vagy másik modell használata esetén a tanítás eredménye lemérhető.<br/>
 A Shared Comparison Plan létrehozása opcionális. Amennyiben a felhasználó nem kíván különböző modelleket objektíven összehasonlítani, a tanítás az összes címkézett személyminta felhasználásával is elvégezhető. Ebben az esetben nem áll rendelkezésre független tesztadatkészlet a felismerési pontosság méréséhez.<br/>
+
 _A két tanítási mód összehasonlítása_<br/>
 | Tulajdonság | Comparison Plan nélkül | Comparison Plannel |
 | --- | --- | --- |
@@ -140,9 +142,13 @@ _A két tanítási mód összehasonlítása_<br/>
 | Aktív felismerés változatlan marad | 🟢 Igen | 🟢 Igen |
 
 **Train**
-A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni.
+A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni a Setup menüpont alatt.
 
-**Javasolt betanítási folyamat**
+#### Compare
+
+#### Setup
+
+####Javasolt betanítási folyamat
 
 1.	Model / Setup: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.<br/>
 2.	Model / Train: válaszd ki a telepített modellt. Indíts kézi tanítást a címkézett mintákból; összehasonlításhoz előzetesen hozz létre közös felosztási tervet és mindkét tanításnál ugyanazt használd.<br/?
@@ -157,9 +163,6 @@ A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az als
 - Szükség esetén szerezz be újabb modelt Model / Setup menüpontban
 - Tanítsd be a modelt és használd a betanított értékekkel. A használat során látni fogod, a modell mennyire képes felismerni az adott személyt, igy a kevésbé felismert beszélőt később célzott mintavétellel segítheted, akár eszköz specifikusan is.
 - Tanítsd újra a modelt amikor úgy gondolod. Az újra-tanítás során a meglévő tanítási beállítások mentésre kerülnek és megörződnek. Hasonlítsd össze a két model eredményét, és jobb felismerés esetén aktiváld az új tanítást.
-#### Compare
-
-#### Setup
 
 ### Szolgáltatások
 ![LIORA SpeakerID – App](../assets/speakerid_Services.webp)
