@@ -128,7 +128,8 @@ A konfigurációban beállított minimum mintaszám feltételek elérésekor a r
 #### Train
 ![LIORA SpeakerID – App](../assets/speakerid_Model_Train.webp)
 **Shared Comparsion Plan**<br/>
-Egy összehasonlítási terv készíthető, amivel a későbbiekben ujratanított modell, vagy másik modell használata esetén a tanítás eredménye lemérhető.<br/>
+
+Egy összehasonlítási terv készíthető, amivel a későbbiekben ]jratanított modell, vagy másik modell használata esetén a tanítás eredménye lemérhető.<br/>
 A Shared Comparison Plan létrehozása opcionális. Amennyiben a felhasználó nem kíván különböző modelleket objektíven összehasonlítani, a tanítás az összes címkézett személyminta felhasználásával is elvégezhető. Ebben az esetben nem áll rendelkezésre független tesztadatkészlet a felismerési pontosság méréséhez.<br/>
 
 _A két tanítási mód összehasonlítása_<br/>
@@ -140,7 +141,7 @@ _A két tanítási mód összehasonlítása_<br/>
 | Candidate profil létrejön | 🟢 Igen | 🟢 Igen |
 | Objektív modell-összehasonlítás | 🔴 Nem biztosított | 🟢 Azonos adatkészleten |
 | Aktív felismerés változatlan marad | 🟢 Igen | 🟢 Igen |
-
+![LIORA SpeakerID – App](../assets/speakerid_Shared_comparsion_plan.webp)
 **Train**
 A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni a Setup menüpont alatt.
 
