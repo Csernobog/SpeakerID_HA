@@ -4,10 +4,6 @@
 
 Local speaker identification and personal context for Home Assistant. Identify a trained speaker from short wake-word audio and expose their selected preferences to native HA automations, templates and dashboards. No external LLM is required.
 
-**Installation preview: 0.2.12-dev6.** The 1.0 release has not been announced. Initial repository discovery, installation, startup, Ingress and automatic model download passed on the operator's test host. Native update and synthetic person/preference persistence passed; backup/restore and remaining target-architecture verification are pending.
-
-[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
-
 ## How it works
 
 ![SpeakerID and Assist parallel processing diagram](docs/assets/speakerid-pipeline-en.webp)
@@ -17,7 +13,9 @@ Local speaker identification and personal context for Home Assistant. Identify a
 [Magyar nyelvű magyarázó ábra](docs/hu/README.md#rendszerfelépítés)
 
 ## Installation
+[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
 
+Manual Installation:
 Requires Home Assistant with Supervisor-managed Apps (for example HAOS). Add `https://github.com/Csernobog/SpeakerID_HA` in Settings → Apps → Install app → Repositories, or use the button above. Open **LIORA SpeakerID**, install, configure MQTT and start. The Supervisor builds the container on-device; the manifest declares aarch64 and amd64.
 
 Use a separate test environment first. Do not remove your existing local app to try this repository; repository apps have different identities and persistent storage.
