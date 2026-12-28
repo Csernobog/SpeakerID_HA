@@ -46,6 +46,7 @@ A módosítások minden esetben újraindítják az app-ot, a mentés után.
 
 ## Kezelőfelület
 A kezelőfelület a app Open Web UI gombjának megnyomásával érhető el.<br/>
+### Fejléc
 ![LIORA SpeakerID – Header](../assets/speakerid_Header.webp)
 A felső rész a fejléc, amely minden állapotban látható és a következő adatokat tartalmazza:<br/> Működési állapotot, App állapot, Modell, MQTT állapot<br/>
 Alatta az utolsó felismert személy azonosítója pontszámmal - vagy UNKNOWN, az utosló mintát beküldő eszköz azonosítója, és a felismerés időtartama, valamint egy időbélyeg<br/> HU/EN nyelvváltás - előtte mentsd az űrlapot! <br/>
