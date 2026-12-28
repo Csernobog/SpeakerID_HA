@@ -11,7 +11,7 @@ Az ESPHOME gyári MWW komponensével létrehozott Assist Satellite önmagában n
 *A párhuzamos feldolgozás szemléltetése. A SpeakerID a rövid ébresztési hangmintát elemzi; az Assist STT a kérés hanganyagát írja át szöveggé, a parancs értelmezése a következő lépésben történik. A SpeakerID nem blokkolja az Assist működését, eredménye később is érkezhet, vagy UNKNOWN lehet.*
 ## Szükséges környezet
 - HAOS vagy Supervisor által kezelt Apps környezet
-- MQTT broker és HA MQTT integráció (pl. Mosquito)
+- MQTT broker és HA MQTT integráció (pl. Mosquitto)
 - a satelitekhez [kompatibilis firmware](../../esphome/COMPATIBILITY.md) szükséges.<br/>
 
 A manifest ARM64 és AMD64 architektúrát jelöl.
@@ -96,7 +96,7 @@ A rendszer sikeres felismerés esetén képes egyénileg engedélyezett preferen
 | **Description** | Preferencia rövid leírása |
 | **Notes** | Megjegyzés |
 | **Entity domain** | opcionális HA entitás domain. pl. light, switch stb. Személyes összerendeléskor felhozza az összes ide tartozó entitást |
-| **Publish to automation** | Preferencia publikálása a HA family_preferences szenzorba. |
+| **Publish to automation** | Preferencia publikálása a HA sensor.speakerid_ha_family_descriptor szenzorba. |
 | **Delete** | Preferencia törlése. A törlés nem szabadítja fel az egyedi azonosítót, csak nem használja tovább |
 | **Save** |  Mentés |<br/>
 
@@ -108,7 +108,7 @@ A létrehozott  preferenciákat a már fentebb említett Család - Összerendel�
 | Preference key | LISTA - Preferencia azonosító |
 | HA target or String Label | **Itt válaszd ki vagy add meg a preferencia értékét** |
 | Personal Note | Személyes megjegyzés |
-| Share width family | Preferencia megosztása a családdal  - késöbbi tervezett fejlesztés (name-based-resolution: person1 ask person2 calendar events) |
+| Share with family | Preferencia megosztása a családdal  - késöbbi tervezett fejlesztés (name-based-resolution: person1 ask person2 calendar events) |
 | Connect | Preferencia és Személy összekapcsolása (Save, Edit&Save) |
 | Disconnect | Preferencia és Személy kapcsolatának bontása - a preferenciát az adott személy nem publikálja felismeréskor |
 | Person details | Popup ablak a kiválasztott személy összes beállított preferenciájával |
@@ -138,7 +138,7 @@ A következő blokk az APP állapotát mutatja a már fentebb részletezett áll
 Cleanup preview - az automatikus takarítás állapotát mutatja, a tárban szereplő minták állapota szerint:
 | Minta állapota | Jelentés |
 | --- | --- |
-| Védett | Olyan hangminták, amelyeket a mintatár takarítási funkciója nem törölhet, függetlenül a koruktól.<br/>Ide tartoznak:<br/>- A címkével rendelkező hangminták, beleértve az UNKNOWN és FALSE_TRIGGER címkéket is.<br/>- A korábbi modell-tanításokban felhasznált minták.<br/>- A modell-összehasonlításhoz és validációhoz kijelölt minták.<br/>- Az éppen felismerési feldolgozás alatt álló minták (átmenetileg).<br/>- A nem szabványos nevű vagy nem értelmezhető rögzítési dátumú minták (elővigyázatosságból).<br/>A címke eltávolítása önmagában nem szünteti meg a védettséget, ha a mintára korábbi tanítás vagy összehasonlítás továbbra is hivatkozik.|
+| Protected | Olyan hangminták, amelyeket a mintatár takarítási funkciója nem törölhet, függetlenül a koruktól.<br/>Ide tartoznak:<br/>- A címkével rendelkező hangminták, beleértve az UNKNOWN és FALSE_TRIGGER címkéket is.<br/>- A korábbi modell-tanításokban felhasznált minták.<br/>- A modell-összehasonlításhoz és validációhoz kijelölt minták.<br/>- Az éppen felismerési feldolgozás alatt álló minták (átmenetileg).<br/>- A nem szabványos nevű vagy nem értelmezhető rögzítési dátumú minták (elővigyázatosságból).<br/>A címke eltávolítása önmagában nem szünteti meg a védettséget, ha a mintára korábbi tanítás vagy összehasonlítás továbbra is hivatkozik.|
 | Retained unlabeled |Olyan nem védett, címkézetlen hangminták, amelyek még nem érték el a beállított megőrzési idő határát.<br/>Ezek továbbra is rendelkezésre állnak meghallgatásra, címkézésre és későbbi tanításra.<br/>Az alapértelmezett megőrzési idő 30 nap. |
 | Eligible unlabeled | Olyan címkézetlen hangminták, amelyek megőrzési ideje lejárt, és amelyekre semmilyen védelmi feltétel nem vonatkozik.<br/>Ezek kézi vagy automatikus mintatár-takarítással törölhetők. |
 <br/>
@@ -271,14 +271,14 @@ Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megneve
 ```jinja
 {% set entity = 'sensor.speakerid_ha_family_descriptor' %}
 {% set persons = (state_attr(entity, 'persons') or {}) if is_state(entity, 'ready') else {} %}
-{{ persons.get('PERSON_A', {}).get('favorite_radio', '') }}
+{{ persons.get('PERSON_1', {}).get('favorite_radio', '') }}
 ```
 
 
 ## Hibakezelés
-| Tümet | Ellenőrizd |
+| Tünet | Ellenőrizd |
 | --- | --- |
-| Nincs minta | Műholdfirmware támogatása, helyes IP/port, pontos X-Device-ID és engedély, App Health, napló. HTTP 403: nincs engedély; 415: hibás tartalomtípus; 400: hibás PCM; 507: tárhelyvédelem |
+| Nincs minta | Műholdfirmware támogatása, helyes IP/port, pontos X-Device-ID és engedély, App Health és napló: HTTP 403: nincs engedély; HTTP 422: nem feldolgozható minta; HTTP 507: tárhelyvédelem |
 | UNKNOWN túl gyakran | Hallgasd vissza a mintákat; ellenőrizd a címkéket, zajt, mikrofont, személyenkénti mennyiséget és aktív profilt. Ne csökkents automatikusan küszöböt. |
 | Nincs MQTT-szenzor | Broker cím/port/hitelesítés, MQTT integráció, kapcsolati állapot, Discovery; ébreszd újra a műholdat. |
 | Hiányzó preferencia | A személy, a hozzárendelés, a definíció Publish kapcsolója, aktuális felismerés és cél entitás/terület létezése.|
