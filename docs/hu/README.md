@@ -224,7 +224,7 @@ A jelenlegi implementáció a támogatott felismerési modellek objektív össze
 1. Modell → Beállítás: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus-változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.
 2. Modell → Tanítás: válaszd ki a telepített modellt. Indíts kézi tanítást a címkézett mintákból; összehasonlításhoz előzetesen hozz létre közös felosztási tervet, és mindkét tanításnál ugyanazt használd.
 3. A tanítás elkészíti az új profiljelöltet; az aktív felismerés nem cserélődik le. A folyamat követhető és megszakítható.
-4. Modell → Összevetés: válaszd ki a két, azonos terv alapján tanított jelöltet, és indíts kiértékelést. Az eredmény CSV-be exportálható.
+4. (Opcionális) Modell → Összevetés: válaszd ki a két, azonos terv alapján tanított jelöltet, és indíts kiértékelést. Az eredmény CSV-be exportálható.
 5. Modell → Beállítás: a kiválasztott modell–profil párt kifejezett jóváhagyással aktiváld. Ha romlik a működés, használd az előző működő pár visszaállítását.
 
 - A mintákat természetes használat közben gyűjtsd össze, lehetőleg a műholdhoz képest eltérő helyről kimondott ébresztőszóval. Ha türelmetlen vagy, ülj le elé, és ébreszd fel 10-szer! :)
