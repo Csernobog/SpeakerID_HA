@@ -169,6 +169,11 @@ Save - a változtatások elmentése
 ### Modell
 ![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
+
+##& Javasolt betanítási folyamat
+A mintákat természetes használat közben gyűjtsd, hallgasd vissza és címkézd a Model / Labeling oldalon. UNKNOWN és FALSE_TRIGGER nem pozitív tanító személy. Alapértelmezett cél 30 összes és 10 személyenként, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
+Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése. Train: jelölt profil tanítása, aktív felismerés cseréje nélkül. Compare: azonos felosztási tervből tanított két jelölt ismert személyű, tanításból kizárt mintákon; CSV exportálható. Címkejavítás után új terv kell. Setup: ellenőrzött modell-profil pár kifejezett aktiválása, szükség esetén visszaállítása. Score hasonlósági érték, margin a két legjobb jelölt különbsége (alapérték 0.65/0.05). Nem valószínűség vagy hitelesítés.
+
 ### Szolgáltatások
 ![LIORA SpeakerID – App](../assets/speakerid_Services.webp)
 Standalone HA access kapcsoló - Family Descriptor publikálásának engedélyezése vagy tiltása a HA felé<br/>
@@ -206,11 +211,7 @@ Mi kerül az exportba:<br/>
 | Family Descriptor és Preferences | 🔴 Nem |
 | Alkalmazásbeállítások | 🔴 Nem |
 
-#### Takarítás
-NORMAL: normál gyűjtés. WARNING: közel a kvóta/tartalék. PROTECTED: tartós mentés leáll, ha van működő motor, ideiglenes mintából felismerhet. CRITICAL: új felvétel elutasítva (507). Alapértékek: WAV-kvóta 1024 MiB, tartalék 1024 MiB, címkézetlen megőrzés 30 nap, automatikus takarítás ki. Takarítás előtt előnézet és jóváhagyás, csak jogosult lejárt címkézetlen, tanításban nem hivatkozott minták törölhetők. A ZIP mintatár-export, nem teljes App-mentés.
-Mentésnél a HA App konfigurációja, /data, modellek, profilok és metaadatok szükségesek. Lokális telepítés és repositoryból telepített App más azonosító; ne töröld a korábbit, ne futtasd egyszerre ütköző porttal vagy MQTT kliensazonosítóval.
-
-## Hangminták és tanítás
+## Javasolt betanítási folyamat
 A mintákat természetes használat közben gyűjtsd, hallgasd vissza és címkézd a Model / Labeling oldalon. UNKNOWN és FALSE_TRIGGER nem pozitív tanító személy. Alapértelmezett cél 30 összes és 10 személyenként, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
 Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése. Train: jelölt profil tanítása, aktív felismerés cseréje nélkül. Compare: azonos felosztási tervből tanított két jelölt ismert személyű, tanításból kizárt mintákon; CSV exportálható. Címkejavítás után új terv kell. Setup: ellenőrzött modell-profil pár kifejezett aktiválása, szükség esetén visszaállítása. Score hasonlósági érték, margin a két legjobb jelölt különbsége (alapérték 0.65/0.05). Nem valószínűség vagy hitelesítés.
 
