@@ -158,10 +158,10 @@ A Firmware-X-Device-ID alapértelmezésben az eszköz neve, de bármi másra meg
 Az "Enabled" kapcsoló az adott eszköz mintáinak fogadását szabályozza, bekapcsolt állapotban az API elfogadja, menti és feldolgozza a mintát ( HTTP 200 válasz ) - kikapcsolt állapotban elutasítja azt (HTTP 403 válasz)<br/>
 Save - a változtatások elmentése
 ### Modell
-KÉP<br/>
+![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
 ### Szolgáltatások
-KÉP<br/>
+![LIORA SpeakerID – App](../assets/speakerid_Services.webp)
 - Services: önálló Family Descriptor, mintatár, export, takarítás.
 #### Takarítás
 NORMAL: normál gyűjtés. WARNING: közel a kvóta/tartalék. PROTECTED: tartós mentés leáll, ha van működő motor, ideiglenes mintából felismerhet. CRITICAL: új felvétel elutasítva (507). Alapértékek: WAV-kvóta 1024 MiB, tartalék 1024 MiB, címkézetlen megőrzés 30 nap, automatikus takarítás ki. Takarítás előtt előnézet és jóváhagyás, csak jogosult lejárt címkézetlen, tanításban nem hivatkozott minták törölhetők. A ZIP mintatár-export, nem teljes App-mentés.
