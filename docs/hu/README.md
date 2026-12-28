@@ -278,7 +278,7 @@ Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megneve
 ## Hibakezelés
 | Tünet | Ellenőrizd |
 | --- | --- |
-| Nincs minta | Műholdfirmware támogatása, helyes IP/port, pontos X-Device-ID és engedély, App Health és napló: HTTP 403: nincs engedély; HTTP 422: nem feldolgozható minta; HTTP 507: tárhelyvédelem |
+| Nincs minta | Satelit-firmware támogatása, helyes IP/port, pontos X-Device-ID és engedély, App Health és napló: HTTP 403: nincs engedély; HTTP 422: nem feldolgozható minta; HTTP 507: tárhelyvédelem |
 | UNKNOWN túl gyakran | Hallgasd vissza a mintákat; ellenőrizd a címkéket, zajt, mikrofont, személyenkénti mennyiséget és aktív profilt. Ne csökkents automatikusan küszöböt. |
 | Nincs MQTT-szenzor | Broker cím/port/hitelesítés, MQTT integráció, kapcsolati állapot, Discovery; ébreszd újra a műholdat. |
 | Hiányzó preferencia | A személy, a hozzárendelés, a definíció Publish kapcsolója, aktuális felismerés és cél entitás/terület létezése.|
