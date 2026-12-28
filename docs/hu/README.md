@@ -142,13 +142,16 @@ _A két tanítási mód összehasonlítása_<br/>
 | Objektív modell-összehasonlítás | 🔴 Nem biztosított | 🟢 Azonos adatkészleten |
 | Aktív felismerés változatlan marad | 🟢 Igen | 🟢 Igen |
 
+Létrehozott összehasonlítási terv
 ![LIORA SpeakerID – App](../assets/speakerid_Shared_comparsion_plan.webp)
 
 **Train**<br/>
 A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni a Setup menüpont alatt.
 
-#### Compare
+#### Compare🚧 Under Development
 ![LIORA SpeakerID – App](../assets/speakerid_Compare1.webp)
+A jelenlegi implementáció a támogatott felismerési modellek objektív összehasonlítására alkalmas. A különböző méretű tanítóadatkészletek összehasonlítása, a tanítás eredményességének időbeli követése és további modellek felvétele későbbi fejlesztési ciklusokban valósulhat meg.
+
 #### Setup
 
 #### Javasolt betanítási folyamat
