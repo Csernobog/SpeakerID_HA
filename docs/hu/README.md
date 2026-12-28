@@ -144,14 +144,14 @@ _A két tanítási mód összehasonlítása_<br/>
 
 ![LIORA SpeakerID – App](../assets/speakerid_Shared_comparsion_plan.webp)
 
-**Train**
+**Train**<br/>
 A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni a Setup menüpont alatt.
 
 #### Compare
 
 #### Setup
 
-####Javasolt betanítási folyamat
+#### Javasolt betanítási folyamat
 
 1.	Model / Setup: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.<br/>
 2.	Model / Train: válaszd ki a telepített modellt. Indíts kézi tanítást a címkézett mintákból; összehasonlításhoz előzetesen hozz létre közös felosztási tervet és mindkét tanításnál ugyanazt használd.<br/?
