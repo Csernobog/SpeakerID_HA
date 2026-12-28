@@ -170,9 +170,14 @@ Save - a változtatások elmentése
 ![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
 
-##& Javasolt betanítási folyamat
-A mintákat természetes használat közben gyűjtsd, hallgasd vissza és címkézd a Model / Labeling oldalon. UNKNOWN és FALSE_TRIGGER nem pozitív tanító személy. Alapértelmezett cél 30 összes és 10 személyenként, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
-Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése. Train: jelölt profil tanítása, aktív felismerés cseréje nélkül. Compare: azonos felosztási tervből tanított két jelölt ismert személyű, tanításból kizárt mintákon; CSV exportálható. Címkejavítás után új terv kell. Setup: ellenőrzött modell-profil pár kifejezett aktiválása, szükség esetén visszaállítása. Score hasonlósági érték, margin a két legjobb jelölt különbsége (alapérték 0.65/0.05). Nem valószínűség vagy hitelesítés.
+### Javasolt betanítási folyamat
+- A mintákat természetes használat közben gyűjtsd össze, lehetőleg a satelithez képest eltérő helyről kimondott ébresztő szóval.<br/>
+- Több eszköz esetén ismételd meg a "mintaadást" mivel az egyes eszközök audio beállításai eltérhetnek egymástól.</br>
+- Hallgasd vissza a mintákat és címkézd őket a Model / Labeling oldalon. Az UNKNOWN és FALSE_TRIGGER minta nem pozitív tanító személy fog jelölni.
+- Gyüjtsd a mintákat az alapértelmezett cél eléréséig: 30 összes és 10 személyenkénti minta, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
+- Szükség esetén szerezz be újabb modelt Model / Setup menüpontban
+- Tanítsd be a modelt és használd a betanított értékekkel. A használat során látni fogod, a modell mennyire képes felismerni az adott beszélőt, igy a kevésbé felismert beszélőt késöbb célzott mintavétellel segítheted, akár eszköz specifikusan is.
+- Tanítsd újra a modelt amikor úgy gondolod. Az ujra tanítás során a meglévő tanítási beállítások mentésre kerülnek és megörződnek. Hasonlítsd össze a két model eredményét, és jobb felismerés esetén aktiváld az új tanítást.
 
 ### Szolgáltatások
 ![LIORA SpeakerID – App](../assets/speakerid_Services.webp)
