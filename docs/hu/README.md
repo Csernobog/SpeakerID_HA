@@ -233,12 +233,13 @@ A SpeakerID_HA műholdanként egy MQTT Discovery szenzort tesz elérhetővé. Az
 |display_name / preferences|	Elfogadott aktuális személy megjelenítési neve és publikált preferenciái.|
 
 Az Assist és SpeakerID_HA futása párhuzamos és a felismerés - méréseim szerint - lényegesen gyorsabban lezajlik mint az automatizmus indulása, de nem garantált. Ekkor az automatizmus indulásakor még az előző eredmény lehet a szenzorban, szükség esetén feltételes, időkorlátos várakozás kell  az új eredményre. 
-#### Példa: személyre szabott megszólítás
+### Példák
+#### Példa1: személyre szabott megszólítás
 
-#### Példa: "Mi van a naptáramban?"
+#### Példa2: "Mi van a naptáramban?"
 Hozd létre a calendar_entity típusú definíciót calendar domainnel, kapcsold be a publikálást, és rendelj a személyekhez naptárat. A melléklet Gitben rögzített YAML példája a trigger.satellite_id alapján pontosan egy egyező szenzort keres, egyszer olvassa ki annak attribútumait, ellenőrzi a forrást, a 15 másodperces frissességi ablakot és a naptár meglétét, majd lekéri az aktuális napi eseményeket és szöveges formában hallhatóan felsorolja azokat.
 [Naptáras példa](../../speakerid_ha/examples/automation_calendar.yaml): 
-#### Példa: Preferences lekérdezése SpeakerID_HA-tól független más autómatizmusokban
+#### Példa3: Preferences lekérdezése SpeakerID_HA-tól független más autómatizmusokban
 Az önálló lekérdezéshez Services / Standalone HA access bekapcsolása (alapból ki),és a definíció Publish kapcsolója és hozzárendelés szükséges.
 A telepített APP létrehoz egy sensor.speakerid_ha_family_descriptor -t, melynek állapotai:  ready, disabled, error. A Standalone HA access kikapcsolása nem törli a HA előzményeket és nem állítja le a műholdankénti felismerést, csak a sensor nem frissíti magát.  A nem retained adatok időszakosan frissülnek, és 60 s után lejárnak.
 Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megnevezése)  olvasása family_descriptorból JINJA-val:
