@@ -78,9 +78,18 @@ A firmware végpontja `http://<HA-IP>:1824/api/speaker/sample` (konténer: 8124)
 POST: application/octet-stream, 16 kHz, 16 bit, mono PCM, max. 160000 bájt/5 s; X-Device-ID kötelező, X-Wake-Word opcionális. <br/>
 Az App log állományában látható üzenetek:<br/>
   - HTTP 200 = sikeres, csak fogadási status<br/>
-  - 403 = tiltott eszköz<br/>
-  - 507 = kritikus tárhely<br/>
-
+  - HTTP 403 = tiltott eszköz<br/>
+  - HTTP 422 = nem feldolgozható minta<br/>
+  - HTTP 507 = kritikus tárhely<br/>
+A minta elvárt értékei:<br/>
+| Paraméter | Elvárt érték |
+| --- | --- |
+| Mintavételi frekvencia | 16 000 Hz |
+| Csatornák száma| 1 (mono) |
+| Felbontás| 16 bit PCM |
+| Minimális időtartam| 1 másodperc |
+| Minimális RMS jelszint | 0.001 |
+| Mintaértékek| Véges számok |
 Az Ingress kezelőfelület külön 8099-es portot használ. <br/>
 **A fogadó portot ne tedd internetre: az eszközlista megadása nem egyenlő kriptográfiai hitelesítéssel.**
 
