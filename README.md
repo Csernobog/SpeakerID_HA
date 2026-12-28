@@ -33,3 +33,9 @@ The matching ESPHome wake-word capture component is required for sample collecti
 
 
 Project-owned HA App source and documentation: [Apache-2.0](LICENSE). Third-party code and models retain their own licenses.
+
+## Support the project
+
+LIORA SpeakerID is a hobby project developed and tested in a real Home Assistant environment. If it makes your smart home a little more personal, consider buying me a coffee to support continued development, testing and documentation. Your support is entirely optional and always appreciated!
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/csernobog)
