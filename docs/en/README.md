@@ -397,6 +397,14 @@ Assist and SpeakerID_HA run in parallel. In my measurements, recognition finishe
 
 #### Example 1: Personalized form of address
 
+This example can be used with any conversation command and HA action. The recognition result only personalizes the form of address in the response; it does not affect execution of the action.
+
+Based on `trigger.satellite_id`, it automatically finds the SpeakerID sensor belonging to the satellite that received the command. If exactly one sensor matches, it reads its attributes once, then checks the source, the recognition result and the 15-second freshness window. After successful recognition, it uses the display name configured in Family → Person; otherwise, the response contains no personal form of address. The freshness window is a heuristic, not authentication, and does not guarantee that recognition belongs to that particular wake event.
+
+In the YAML example, replace the `Any command` conversation command and the zero-second delay marked `Any action` with your own command and action(s). You can also customize the `OK` response text. The response could be “OK Alex!” or simply “OK!” when there is no valid recognition.
+
+[Personalized form of address – YAML example](../../speakerid_ha/examples/automation_personalized_response.yaml)
+
 #### Example 2: “What's on my calendar?”
 
 Create a `calendar_entity` preference definition with the `calendar` domain, enable publication and assign a calendar to each person. The accompanying YAML example in Git looks for exactly one matching sensor based on `trigger.satellite_id`, reads its attributes once, checks the source, the 15-second freshness window and the presence of the calendar, then retrieves and reads aloud the current day's events as text.

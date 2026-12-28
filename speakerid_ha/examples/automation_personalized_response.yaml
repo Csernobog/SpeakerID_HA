@@ -1,0 +1,50 @@
+# Native Home Assistant example. SpeakerID personalizes only the response.
+# The 15-second freshness check is a heuristic, not authentication.
+# Replace the conversation command, action placeholder and response text as needed.
+alias: SpeakerID - Personalized response
+description: Any conversation command and action with an optional personal form of address.
+triggers:
+  - trigger: conversation
+    command:
+      - Any command
+conditions: []
+actions:
+  - variables:
+      source_satellite: "{{ trigger.satellite_id | default('', true) }}"
+
+      speaker_sensor: >-
+        {% set matches = states.sensor
+           | selectattr('attributes.assist_satellite_entity_id', 'defined')
+           | selectattr('attributes.speaker_id', 'defined')
+           | selectattr('attributes.assist_satellite_entity_id', 'eq', source_satellite)
+           | map(attribute='entity_id') | list if source_satellite else [] %}
+        {{ matches[0] if matches | length == 1 else '' }}
+
+      recognition: >-
+        {{ dict(states[speaker_sensor].attributes)
+           if speaker_sensor and has_value(speaker_sensor)
+           else {} }}
+
+      recognition_age: >-
+        {{ as_timestamp(now()) -
+           as_timestamp(recognition.get('last_speak'), 0) }}
+
+      speaker_name: >-
+        {% if source_satellite != ''
+              and recognition.get('assist_satellite_entity_id') == source_satellite
+              and recognition.get('speaker_id') not in ['UNKNOWN', 'FALSE_TRIGGER', '', none]
+              and 0 <= recognition_age <= 15 %}
+          {{ recognition.get('display_name') or '' }}
+        {% else %}
+          {{ '' }}
+        {% endif %}
+
+  # Any action: replace this harmless placeholder with your own action(s).
+  - alias: Any action
+    delay: "00:00:00"
+
+  # Recognition never determines whether the action above runs.
+  - set_conversation_response: >-
+      OK{{ ' ' ~ speaker_name if speaker_name else '' }}!
+
+mode: parallel

@@ -397,6 +397,14 @@ Az Assist és a SpeakerID_HA futása párhuzamos, és a felismerés – mérése
 
 #### 1. példa: személyre szabott megszólítás
 
+Ez a példa bármilyen beszélgetési parancshoz és HA-művelethez felhasználható. A felismerés eredménye kizárólag a válasz megszólítását módosítja, a művelet végrehajtását nem befolyásolja.
+
+A `trigger.satellite_id` alapján automatikusan megkeresi a parancsot fogadó műhold SpeakerID-szenzorát, pontosan egy egyező szenzor esetén egyszer olvassa ki annak attribútumait, majd ellenőrzi a forrást, a felismerés eredményét és a 15 másodperces frissességi ablakot. Sikeres felismerésnél a Család → Személy menüpontban beállított megjelenítési nevet használja; egyébként megszólítás nélkül válaszol. A frissességi ablak közelítő ellenőrzés, nem hitelesítés, és nem garantálja az adott ébresztéshez tartozó felismerést.
+
+A YAML-példában cseréld ki az `Any command` beszélgetési parancsot és az `Any action` jelölésű, nulla másodperces várakozást a saját parancsodra és műveleteidre. Az `OK` válaszszöveget is tetszőlegesen módosíthatod (pl. „Rendben”). Így például a válasz „Rendben Apa!” vagy, ha nincs érvényes felismerés, egyszerűen „Rendben!” lesz.
+
+[Személyre szabott megszólítás – YAML-példa](../../speakerid_ha/examples/automation_personalized_response.yaml)
+
 #### 2. példa: „Mi van a naptáramban?”
 
 Hozd létre a `calendar_entity` típusú definíciót `calendar` domainnel, kapcsold be a közzétételt, és rendelj a személyekhez naptárat. A melléklet Gitben rögzített YAML-példája a `trigger.satellite_id` alapján pontosan egy egyező szenzort keres, egyszer olvassa ki annak attribútumait, ellenőrzi a forrást, a 15 másodperces frissességi ablakot és a naptár meglétét, majd lekéri az aktuális napi eseményeket, és szöveges formában hallhatóan felsorolja azokat.
