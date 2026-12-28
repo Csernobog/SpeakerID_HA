@@ -138,6 +138,7 @@ _A két tanítási mód összehasonlítása_<br/>
 | Candidate profil létrejön | 🟢 Igen | 🟢 Igen |
 | Objektív modell-összehasonlítás | 🔴 Nem biztosított | 🟢 Azonos adatkészleten |
 | Aktív felismerés változatlan marad | 🟢 Igen | 🟢 Igen |
+
 **Train**
 A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni.
 
@@ -171,8 +172,8 @@ Cleanup preview - az automatikus takarítás állapotát mutatja, a tárban szer
 | Retained unlabeled |Olyan nem védett, címkézetlen hangminták, amelyek még nem érték el a beállított megőrzési idő határát.<br/>Ezek továbbra is rendelkezésre állnak meghallgatásra, címkézésre és későbbi tanításra.<br/>Az alapértelmezett megőrzési idő 30 nap. |
 | Eligible unlabeled | Olyan címkézetlen hangminták, amelyek megőrzési ideje lejárt, és amelyekre semmilyen védelmi feltétel nem vonatkozik.<br/>Ezek kézi vagy automatikus mintatár-takarítással törölhetők. |
 <br/>
-Példa 30 napos megőrzési idő esetén:
 
+_Példa 30 napos megőrzési idő esetén:_
 | Hangminta | Kor | Besorolás |
 | --- | --- | --- |
 | APA címkével | 90 nap | 🟢 Védett |
@@ -182,7 +183,8 @@ Példa 30 napos megőrzési idő esetén:
 | Címkézetlen | 45 nap | 🟠 Takarítható |
 
 Dataset export: - a teljes tartós hangmintatárat exportálja, annak pillanatnyi állapotában<br/>
-Mi kerül az exportba:<br/>
+
+_Mi kerül az exportba:_<br/>
 | Adat | Exportálásra kerül? |
 | --- | --- |
 | Címkézett hangminták | 🟢 Igen |
