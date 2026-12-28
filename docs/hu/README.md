@@ -120,9 +120,11 @@ Az "Enabled" kapcsoló az adott eszköz mintáinak fogadását szabályozza, bek
 Save - a változtatások elmentése
 ### Modell
 ![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
-- Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
+#### Labeling
 
-#### **Javasolt betanítási folyamat**
+#### Train
+
+**Javasolt betanítási folyamat**
 
 1.	Model / Setup: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.<br/>
 2.	Model / Train: válaszd ki a telepített modellt. Indíts kézi tanítást a címkézett mintákból; összehasonlításhoz előzetesen hozz létre közös felosztási tervet és mindkét tanításnál ugyanazt használd.<br/?
@@ -137,6 +139,9 @@ Save - a változtatások elmentése
 - Szükség esetén szerezz be újabb modelt Model / Setup menüpontban
 - Tanítsd be a modelt és használd a betanított értékekkel. A használat során látni fogod, a modell mennyire képes felismerni az adott személyt, igy a kevésbé felismert beszélőt később célzott mintavétellel segítheted, akár eszköz specifikusan is.
 - Tanítsd újra a modelt amikor úgy gondolod. Az újra-tanítás során a meglévő tanítási beállítások mentésre kerülnek és megörződnek. Hasonlítsd össze a két model eredményét, és jobb felismerés esetén aktiváld az új tanítást.
+#### Compare
+
+#### Setup
 
 ### Szolgáltatások
 ![LIORA SpeakerID – App](../assets/speakerid_Services.webp)
