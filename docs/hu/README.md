@@ -121,7 +121,8 @@ Save - a változtatások elmentése
 ### Modell
 ![LIORA SpeakerID – App](../assets/speakerid_Modell1.webp)
 #### Labeling
-
+Az elmentett minták visszahallgatására ás személyhez rendelésére szolgál. Az Unknown és False Trigger minta nem pozitív tanító személyt jelöl. False Trigger lehet egy ébresztőszó szándékolt kimondása nélküli satelit indulás pl. TVben hallott szöveg miatt. Az egyes minták saját megjegyzéssel is elláthatóak.<br/>
+A felső Filter segítségével szürhetünk a minták között, ellenőrizhetjük pl. egy adott személyhez tartozó minták számát, vagy a cimkézettlen minták számát.
 #### Train
 
 **Javasolt betanítási folyamat**
