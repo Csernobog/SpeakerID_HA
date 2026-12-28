@@ -148,11 +148,18 @@ Létrehozott összehasonlítási terv
 **Train**<br/>
 A tanítás megkezdése a kiválasztott modellel. A tanítás állapotát az alsó részben láthatjuk. A tanítás nem aktiválja automatikusan a kész modellt, azt nekünk kell majd megtenni a Setup menüpont alatt.
 
-#### Compare🚧 Under Development
+#### Compare🚧 Fejlesztés alatt
 ![LIORA SpeakerID – App](../assets/speakerid_Compare1.webp)
 A jelenlegi implementáció a támogatott felismerési modellek objektív összehasonlítására alkalmas. A különböző méretű tanítóadatkészletek összehasonlítása, a tanítás eredményességének időbeli követése és további modellek felvétele későbbi fejlesztési ciklusokban valósulhat meg.
 
 #### Setup
+![LIORA SpeakerID – App](../assets/speakerid_Model_setup.webp)
+
+**Modelbeszerzés:**: Jelenleg a használt CAMPPlus model újabb verziójának letöltésére szolgál. A késöbbiekben tervben van más modellek használata is. <br/>
+**Aktív / Előző model**: Visszaváltás egy régebbi tanított és müködő modelprofilra <br/>
+**Profiljelölt aktiválása**: Betanított model-modelprofil aktiválása. Fontos az aktiválás, különben a felismerés nem fogja használni! Sikeres aktiválás esetén a model megjeleni az **Aktív model és profil** mezőben<br/>
+
+
 
 #### Javasolt betanítási folyamat
 
@@ -332,4 +339,4 @@ Példa: "person" (személy megnevezése) - "favorite_radio" (preferencia megneve
 A fejlesztés során igyekeztem minden lehetséges tesztelést elvégezni, de lehetnek hibák. A hiba bejelentéséhez mindenképpen add meg az alábbi adatokat: appverzió, architektúra, HA/ESPHome verzió, reprodukciós lépések, várt és tényleges eredmény, anonimizált naplórészlet. Ne csatolj privát hangmintát vagy hitelesítő adatot. A hiba jelenése korlátozódjon a SpeakerID_HA hibáira, saját automatizmusok “miért nem  müködik” jellegű hibáit kérlek ne posztold.
 
 
-[Kiadási tesztek](../RELEASE-TEST.md) · [EN](../en/README.md)
+
