@@ -154,8 +154,9 @@ A létrehozott  preferenciákat a már fentebb említett Család - Összerendel�
 ### Eszközök
 ![LIORA SpeakerID – Family](../assets/speakerid_Devices.webp)
 Az oldalon a HA alatt nyílvántartott Assist Satelitek listája, neve és állapota látható. ( A program nem csak az online sateliteket listázza, azok is megjelennek, amik regisztrálva vannak de pillanatnyilag nem elérhetőek)<br/>
-A Firmware-X-Device-ID alapértelmezésben az eszköz neve, de bármi másra megváltoztatható -  a SpeakerID_HA api ez alapján azonosítja és menti el a kapott mintákat - [meg kell egyezzen az eszköz firmware-ban beállított értékkel](#firmware). 
-
+A Firmware-X-Device-ID alapértelmezésben az eszköz neve, de bármi másra megváltoztatható -  a SpeakerID_HA api ez alapján azonosítja és menti el a kapott mintákat - [meg kell egyezzen az eszköz firmware-ban beállított értékkel](#firmware). <br/>
+Az "Enabled" kapcsoló az adott eszköz mintáinak fogadását szabályozza, bekapcsolt állapotban az API elfogadja, menti és feldolgozza a mintát ( HTTP 200 válasz ) - kikapcsolt állapotban elutasítja azt (HTTP 403 válasz)<br/>
+Save - a változtatások elmentése
 ### Modell
 KÉP<br/>
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
