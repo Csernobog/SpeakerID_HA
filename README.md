@@ -19,7 +19,7 @@ Local speaker identification and personal context for Home Assistant. Identify a
 Manual Installation:<br/>
 Requires Home Assistant with Supervisor-managed Apps (for example HAOS). Add `https://github.com/Csernobog/SpeakerID_HA` in Settings → Apps → Install app → Repositories, or use the button above. Open **LIORA SpeakerID**, install, configure MQTT and start. The Supervisor builds the container on-device; the manifest declares aarch64 and amd64.
 
-The matching ESPHome wake-word capture component is required for sample collection. Stock Assist satellites do not send these recordings. The separately versioned ESPHome 2026.11.3 component is available for hardware-pilot testing; see the compatibility table and example. Other versions remain pending.
+The matching ESPHome wake-word capture component is required for sample collection. Stock Assist satellites do not send these recordings. The separately versioned ESPHome components is available. see the compatibility table and example. 
 
 ## Components and documentation
 
