@@ -4,7 +4,7 @@
 
 ## Rendszerfelépítés
 A SpeakerID_HA a „ki beszélt?” kérdésre válaszol; az Assist STT a „mit mondott?” kérdésre.<br/> A kompatibilis műhold rövid PCM-ébresztési mintát küld párhuzamosan a normál Assist pipeline mellett. A HA App helyben menti és CAMPPlus modellel dolgozza fel a kapott mintát, majd MQTT-n adja át a felismerés eredményét, és az engedélyezetten publikálandó preferenciákat - nincs szükség külső LLM-re. A felismerés eredményét a satelit eszköz saját feilsmerő szenzorjában publikálja:<br/>
-pl. sensor.dolgozo_speakerid_ha_speaker_id tartalma sikeres felismerés után:
+pl. <a name="sensorlink">sensor.dolgozo_speakerid_ha_speaker_id</a> tartalma sikeres felismerés után:
 ```
 icon: mdi:account-voice
 friendly_name: dolgozo SpeakerID HA Speaker ID
@@ -171,7 +171,7 @@ Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése.
 ## Szakácskönyv 
 ### Saját MWW_SpeakerID bekötése ESPHOME alatt
 ### HA automatizmusok
-A SpeakerID_HA műholdanként egy MQTT Discovery szenzort tesz elérhetővé. Az entitás neve HA-tól függhet, például sensor.study_speakerid_ha_speaker_id. A szenzor állapota a speaker_id; az attribútumok a felismerési eseményből származnak.
+A SpeakerID_HA műholdanként egy MQTT Discovery szenzort tesz elérhetővé. Az entitás neve HA-tól függhet, például [sensor.dolgozo_speakerid_ha_speaker_id](#sensorlink). A szenzor állapota a speaker_id; az attribútumok a felismerési eseményből származnak.
 | Attribútum | Jelentés |
 | --- | --- |
 |speaker_id / best_candidate|	Elfogadott személy ID vagy UNKNOWN; a legjobb jelölt még nem elfogadott személy.|
