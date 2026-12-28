@@ -180,7 +180,7 @@ Cleanup preview - az automatikus takarítás állapotát mutatja, a tárban szer
 | Retained unlabeled |Olyan nem védett, címkézetlen hangminták, amelyek még nem érték el a beállított megőrzési idő határát.<br/>Ezek továbbra is rendelkezésre állnak meghallgatásra, címkézésre és későbbi tanításra.<br/>Az alapértelmezett megőrzési idő 30 nap. |
 | Eligible unlabeled | Olyan címkézetlen hangminták, amelyek megőrzési ideje lejárt, és amelyekre semmilyen védelmi feltétel nem vonatkozik.<br/>Ezek kézi vagy automatikus mintatár-takarítással törölhetők. |
 
-#### Példa 30 napos megőrzési idő esetén
+#### Példa 30 napos megőrzési idő esetén:
 
 | Hangminta | Kor | Besorolás |
 | --- | --- | --- |
@@ -189,6 +189,23 @@ Cleanup preview - az automatikus takarítás állapotát mutatja, a tárban szer
 | Címkézetlen, korábbi tanításban szerepelt | 60 nap | 🟢 Védett |
 | Címkézetlen | 12 nap | 🔵 Megőrzött |
 | Címkézetlen | 45 nap | 🟠 Takarítható |
+
+Dataset export: - a teljes tartós hangmintatárat exportálja, annak pillanatnyi állapotában<br/>
+Mi kerül az exportba:<br/>
+| Adat | Exportálásra kerül? |
+| --- | --- |
+| Címkézett hangminták | 🟢 Igen |
+| Címkézetlen hangminták | 🟢 Igen |
+| Korábbi tanításokban felhasznált minták | 🟢 Igen |
+| UNKNOWN és FALSE_TRIGGER minták | 🟢 Igen |
+| Takarítható, de még nem törölt minták | 🟢 Igen |
+| Címkeadatbázis | 🟢 Igen |
+| Ideiglenes hangminták | 🔴 Nem |
+| Felismerési modellek (ONNX) | 🔴 Nem |
+| Betanított személyprofilok | 🔴 Nem |
+| Family Descriptor és Preferences | 🔴 Nem |
+| Alkalmazásbeállítások | 🔴 Nem |
+
 #### Takarítás
 NORMAL: normál gyűjtés. WARNING: közel a kvóta/tartalék. PROTECTED: tartós mentés leáll, ha van működő motor, ideiglenes mintából felismerhet. CRITICAL: új felvétel elutasítva (507). Alapértékek: WAV-kvóta 1024 MiB, tartalék 1024 MiB, címkézetlen megőrzés 30 nap, automatikus takarítás ki. Takarítás előtt előnézet és jóváhagyás, csak jogosult lejárt címkézetlen, tanításban nem hivatkozott minták törölhetők. A ZIP mintatár-export, nem teljes App-mentés.
 Mentésnél a HA App konfigurációja, /data, modellek, profilok és metaadatok szükségesek. Lokális telepítés és repositoryból telepített App más azonosító; ne töröld a korábbit, ne futtasd egyszerre ütköző porttal vagy MQTT kliensazonosítóval.
