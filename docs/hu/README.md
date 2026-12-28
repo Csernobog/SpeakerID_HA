@@ -123,6 +123,14 @@ Save - a változtatások elmentése
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
 
 #### Javasolt betanítási folyamat
+
+**Modell beszerzése és tanítás**
+1.	Model / Setup: ellenőrizd az elérhető és telepített modelleket. Szükség esetén töltsd le a katalógusból a megfelelő CAMPPlus változatot. A letöltés integritásellenőrzött; az aktív modell nem változik.<br/>
+2.	Model / Train: válaszd ki a telepített modellt. Indíts kézi tanítást a címkézett mintákból; összehasonlításhoz előzetesen hozz létre közös felosztási tervet és mindkét tanításnál ugyanazt használd.<br/?
+3.	A tanítás elkészíti az új profiljelöltet; az aktív felismerés nem cserélődik le. A folyamat követhető és megszakítható.<br/>
+4.	Model / Compare: válaszd ki a két, azonos terv alapján tanított jelöltet és indíts kiértékelést. Az eredmény CSV-be exportálható.<br/>
+5.	Model / Setup: a kiválasztott modell–profil párt kifejezett jóváhagyással aktiváld. Ha romlik a működés, használd az előző működő pár visszaállítását.<br/>
+
 - A mintákat természetes használat közben gyűjtsd össze, lehetőleg a satelithez képest eltérő helyről kimondott ébresztő szóval. Ha türelmetlen vagy ülj le elé, és ébreszd fel 10x :)<br/>
 - Több eszköz esetén ismételd meg a "mintaadást" mivel az egyes eszközök audio beállításai eltérhetnek egymástól.</br>
 - Hallgasd vissza a mintákat és címkézd őket a Model / Labeling oldalon. Az UNKNOWN és FALSE_TRIGGER minta nem pozitív tanító személy fog jelölni.
