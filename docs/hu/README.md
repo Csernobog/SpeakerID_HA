@@ -39,7 +39,7 @@ Sikeres telepítés után az alkalmazás a gyárilag beállított konfiguráció
 -- unlabeled_retention_days: cimkézetlen minták megörzése napokban<br/>
 -- auto_cleanup: ON/OFF - automatikus takarítás kapcsoló - lásd késöbb<br/>
 
-- Hálózati beállítások: a minták fogadásához szükséges API port beállítása (alapértelmezett: 8124).<br/>
+- Hálózati beállítások: a minták fogadásához szükséges API port beállítása (alapértelmezett: 1824).<br/>
 
 A módosítások minden esetben újraindítják az app-ot, a mentés után.
 
