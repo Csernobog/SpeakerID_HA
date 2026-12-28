@@ -153,7 +153,9 @@ A létrehozott  preferenciákat a már fentebb említett Család - Összerendel�
 | Person details | Popup ablak a kiválasztott személy összes beállított preferenciájával |
 ### Eszközök
 ![LIORA SpeakerID – Family](../assets/speakerid_Devices.webp)
-- Devices: felderítés, azonosító, engedélyezés.
+Az oldalon a HA alatt nyílvántartott Assist Satelitek listája, neve és állapota látható. ( A program nem csak az online sateliteket listázza, azok is megjelennek, amik regisztrálva vannak de pillanatnyilag nem elérhetőek)
+A Firmware-X-Device_ID alapértelmezésben az eszköz neve, de bármi másra megváltoztatható -  a SpeakerID_HA api ez alapján azonosítja és menti el a kapott mintákat - meg kell egyezzen az eszköz firmware-ban beállított értékkel. 
+
 ### Modell
 KÉP<br/>
 - Model / Labeling, Train, Compare, Setup: címkézés, tanítás, összehasonlítás, modellbeszerzés, aktiválás és rollback.
@@ -170,6 +172,53 @@ Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése.
 
 ## Szakácskönyv 
 ### Saját MWW_SpeakerID bekötése ESPHOME alatt
+
+```
+# ReSpeaker-dolgozo: isolated ESPHome 2026.12.1 + SpeakerID_HA
+# Base: the clean BCE 2026.12.6 reference built successfully on Lite3.
+# 
+
+substitutions:
+  respeaker_lite_ref: "2026.12.6"
+  speaker_id_url: "http://<YOUR HA IP>:1824/api/speaker/sample" # Change your HA IP / 1824 default SpeakerID_HA API port
+  speaker_id_device: dolgozo                                    # X-Device-ID from Ingress Page - Devices
+
+packages:
+  respeaker-satellite: github://formatBCE/Respeaker-ESPHome-integration/config/common/respeaker-satellite-base.yaml@${respeaker_lite_ref}
+
+external_components:
+  - source:
+      type: local
+      path: my_components/micro_wake_word_speaker_ID_2026.12
+    components:
+      - micro_wake_word
+
+esphome:
+  name: respeaker-dolgozo
+  friendly_name: Respeaker_dolgozo
+  on_boot:
+    - priority: -100
+      then:
+      # You Need THIS Lambda to enable sample sending ( If you not enable Inress Page - Devices - Enaple Device checkbox -> API 403 Error )
+        - lambda: |-
+            id(mww).enable_sample_capture(
+              "${speaker_id_url}",
+              "${speaker_id_device}"
+            );
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+    password: !secret ota_password
+```
 ### HA automatizmusok
 A SpeakerID_HA műholdanként egy MQTT Discovery szenzort tesz elérhetővé. Az entitás neve HA-tól függhet, például [sensor.dolgozo_speakerid_ha_speaker_id](#sensorlink). A szenzor állapota a speaker_id; az attribútumok a felismerési eseményből származnak.
 | Attribútum | Jelentés |
