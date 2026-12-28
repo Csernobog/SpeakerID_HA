@@ -199,7 +199,8 @@ esphome:
   on_boot:
     - priority: -100
       then:
-      # You Need THIS Lambda to enable sample sending ( If you not enable Inress Page - Devices - Enaple Device checkbox -> API 403 Error )
+      # You Need THIS Lambda to enable sample sending to API
+      # If you not enable Ingress Page - Devices - "Enaple Device checkbox" -> API 403 Error 
         - lambda: |-
             id(mww).enable_sample_capture(
               "${speaker_id_url}",
