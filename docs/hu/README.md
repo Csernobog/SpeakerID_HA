@@ -216,10 +216,6 @@ Mi kerül az exportba:<br/>
 | Family Descriptor és Preferences | 🔴 Nem |
 | Alkalmazásbeállítások | 🔴 Nem |
 
-## Javasolt betanítási folyamat
-A mintákat természetes használat közben gyűjtsd, hallgasd vissza és címkézd a Model / Labeling oldalon. UNKNOWN és FALSE_TRIGGER nem pozitív tanító személy. Alapértelmezett cél 30 összes és 10 személyenként, technikai minimum 3 érvényes hangminta személyenként. A mennyiség nem igazolja a minőséget.
-Model / Setup: szükség esetén hash-ellenőrzött CAMPPlus modell beszerzése. Train: jelölt profil tanítása, aktív felismerés cseréje nélkül. Compare: azonos felosztási tervből tanított két jelölt ismert személyű, tanításból kizárt mintákon; CSV exportálható. Címkejavítás után új terv kell. Setup: ellenőrzött modell-profil pár kifejezett aktiválása, szükség esetén visszaállítása. Score hasonlósági érték, margin a két legjobb jelölt különbsége (alapérték 0.65/0.05). Nem valószínűség vagy hitelesítés.
-
 ## Szakácskönyv 
 ### Saját MWW_SpeakerID bekötése ESPHOME alatt
 <a name="firmware"></a>
