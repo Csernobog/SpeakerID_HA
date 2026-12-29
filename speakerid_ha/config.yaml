@@ -1,5 +1,5 @@
 name: LIORA SpeakerID
-version: "0.2.12-dev6"
+version: "0.99"
 slug: liora_speakerid
 description: Local speaker identification and personal context for Home Assistant
 url: https://github.com/Csernobog/SpeakerID_HA

@@ -1,6 +1,6 @@
 FROM python:3.11-slim-bookworm
 
-ARG BUILD_VERSION=0.2.12-dev6
+ARG BUILD_VERSION=0.99
 ARG BUILD_ARCH=aarch64
 LABEL io.hass.version="${BUILD_VERSION}" \
       io.hass.type="app" \

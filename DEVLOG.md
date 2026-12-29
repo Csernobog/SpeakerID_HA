@@ -2,6 +2,10 @@
 
 Archived development changelog. Public release history starts at 1.0 in [the HA App changelog](speakerid_ha/CHANGELOG.md).
 
+## 0.99 — final pre-release update test
+
+Version-only test before the initial public 1.0 release. Synchronized the App manifest, Docker build version, frontend cache key and App setup documentation. No functional code, configuration schema, ESPHome component or public changelog changes. Native HA update from 0.2.12-dev6 to 0.99 is pending operator validation; clean 1.0 installation and sample migration/training will follow after acceptance.
+
 ## 0.2.12-dev6 — native update test
 
 Version and cache-key increment only; no functional code or configuration schema changes. The first public installation, isolated startup, Ingress, automatic legacy CAMPPlus model acquisition, preference assignment and retired preference-ID protection were confirmed by the operator on dev5. Use dev6 to verify the native HA Update workflow and persistent state. No 1.0 release yet.
