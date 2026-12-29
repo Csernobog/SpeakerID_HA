@@ -315,7 +315,7 @@ The Ingress user interface uses a separate port, 8099.
 
 The stock ESPHome `micro_wake_word` (MWW) component detects the wake word but does not send its audio sample to SpeakerID_HA. This is why the custom `micro_wake_word_speaker_ID` component is required. The component sends a short PCM wake-word audio sample to the SpeakerID_HA sample collection API in parallel with the normal Assist pipeline. Voice assistant operation does not depend on SpeakerID_HA availability or the recognition result.
 
-According to the developer's test results, component variants have been tested with ESPHome 2026.10.x, 2026.11.x and 2026.12.2. This does not mean that every release in those version families is compatible or that every tested variant has already been published. The [compatibility table](../../esphome/COMPATIBILITY.md) documents the current status of published components and verified versions.
+According to the developer's test results, versioned component variants tested with ESPHome 2026.10.2, 2026.11.3 and 2026.12.1 are available. This does not mean that every release in those version families is compatible. The [compatibility table](../../esphome/COMPATIBILITY.md) documents the current status of published components and verified versions.
 
 **Version tracking:** Record the exact ESPHome version used to build your firmware, together with the corresponding component Git reference (`ref`). Prefer pinning a specific commit or release tag with `refresh: never`. Before updating ESPHome, check compatibility and keep the working firmware configuration; switch to a new version only after a successful build and functional test. The HA App and ESPHome component have independent release lifecycles.
 

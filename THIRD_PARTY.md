@@ -13,4 +13,4 @@ The Apache-2.0 license in this repository is for project-owned HA App code and d
 
 The App can download cataloged ONNX artifacts using upstream URLs and SHA-256 integrity checks. The corrected and legacy artifacts are obtained separately; the exact legacy mirror's redistribution terms have not been independently cleared. Do not redistribute model files as part of this repository. A future prebuilt-image distribution needs an inventory/review of exact resolved dependency versions and native libraries.
 
-The separately published [ESPHome 2026.11.3 component](esphome/components/micro_wake_word_speaker_ID/2026.11/) includes the original [MIT/GPLv3 license](esphome/components/micro_wake_word_speaker_ID/2026.11/LICENSE). C++/runtime files remain GPLv3; Python/other upstream files remain MIT. It is not part of the Apache-2.0 HA App.
+The separately published [ESPHome components for 2026.10, 2026.11 and 2026.12](esphome/COMPATIBILITY.md) include their original MIT/GPLv3 licenses in each version directory. C++/runtime files remain GPLv3; Python/other upstream files remain MIT. They are not part of the Apache-2.0 HA App.
