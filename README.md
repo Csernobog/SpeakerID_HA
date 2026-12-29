@@ -30,7 +30,7 @@ The matching ESPHome wake-word capture component is required for sample collecti
 - [Changes](speakerid_ha/CHANGELOG.md) 
 - [Third-party notices](THIRD_PARTY.md)
 
-Quick Start – Fast Run:
+##Quick Start – Fast Run:
 Set up a compatible ESPHome satellite → Install the App → Configure MQTT (connection & authentication) → Devices: enable your satellite → Use it & collect samples → Create your family members & preferences (optional) → Train and activate the model once you have enough samples → Enjoy :)
 
 Project-owned HA App source and documentation: [Apache-2.0](LICENSE). Third-party code and models retain their own licenses.
