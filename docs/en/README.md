@@ -28,6 +28,8 @@ The manifest specifies ARM64 and AMD64 architectures.
 
 [![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
 
+The button opens the list of app repositories known to Home Assistant. Find **LIORA SpeakerID for Home Assistant** (SpeakerID_HA), select the **LIORA SpeakerID** app within the repository, and install it.
+
 ### Manual installation
 
 Settings → Apps → Install app → Repositories, then add the following URL: `https://github.com/Csernobog/SpeakerID_HA`<br/>Refresh the apps (top-right button), then select and install the LIORA SpeakerID app.<br/>Supervisor builds the required container image locally.
@@ -36,7 +38,7 @@ Settings → Apps → Install app → Repositories, then add the following URL: 
 
 ![LIORA SpeakerID – App](../assets/speakerid_App.webp)
 
-After successful installation, the app starts with its default configuration values. (MQTT is not configured!) These can be modified at any time on the Configuration tab:
+After successful installation, the default configuration values are available on the Configuration tab. MQTT credentials still need to be configured. These settings can be changed before the first start or at any later time:
 
 - MQTT settings: `mqtt_host`, `mqtt_port`, `mqtt_user`, `mqtt_password`, `mqtt_prefix`
 - Model settings: `threshold`: recognition threshold, `margin`: separation threshold
@@ -54,7 +56,10 @@ After successful installation, the app starts with its default configuration val
 
 - Network settings: API port for receiving samples (default: 1824).
 
-Saving configuration changes restarts the app.
+Save the configuration, then click **Start** on the app's information page. Saving configuration changes while the app is running restarts it.
+
+- **Show in sidebar:** recommended for quick access to the user interface.
+- **Watchdog:** recommended after the first successful start. Supervisor checks the availability of the sample collector API and restarts the app if necessary. This does not verify recognition accuracy or MQTT connectivity.
 
 ## User interface
 

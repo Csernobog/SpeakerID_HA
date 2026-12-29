@@ -15,7 +15,7 @@
 ## Setup
 
 1. Configure the MQTT broker host, port and credentials on the App configuration page (enable the HA MQTT integration).
-2. Start the app and open its web interface; inspect Running state, App Health, model and MQTT.
+2. Save the configuration, click **Start**, and open the web interface; inspect Running state, App Health, model and MQTT. **Show in sidebar** is recommended for quick access. Enable **Watchdog** after the first successful start so Supervisor can restart the app if its sample collector API stops responding; this does not verify recognition accuracy or MQTT connectivity.
 3. Devices: select a discovered Assist Satellite; enter its exact firmware X-Device-ID and explicitly enable capture. Use alphanumeric or hyphenated firmware capture IDs (no underscores in this preview; filenames use underscores as separators).
 4. On compatible satellite firmware, set the capture URL to `http://<HA-IP>:1824/api/speaker/sample`. Do not expose this port to the internet. Stock firmware will not send samples.
 5. Family → Person: register stable person IDs. Model → Labeling: review/label captured WAVs. Model → Setup/Train: obtain a model, train a candidate and explicitly activate its verified model/profile pair.

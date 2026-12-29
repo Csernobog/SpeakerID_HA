@@ -28,6 +28,8 @@ A manifest ARM64 és AMD64 architektúrát jelöl.
 
 [![Alkalmazástároló hozzáadása a Home Assistanthoz](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FCsernobog%2FSpeakerID_HA)
 
+A gomb megnyitja a Home Assistant által ismert alkalmazástárolók listáját. Keresd meg a **LIORA SpeakerID for Home Assistant** (SpeakerID_HA) tárolót, azon belül válaszd ki a **LIORA SpeakerID** alkalmazást, és telepítsd.
+
 ### Kézi telepítés
 
 Beállítások → Alkalmazások (Apps) → Alkalmazás telepítése (Install app) → Tárolók (Repositories), és add hozzá a következő URL-t: `https://github.com/Csernobog/SpeakerID_HA`<br/>Frissítsd az alkalmazásokat (jobb felső gomb), majd válaszd a LIORA SpeakerID alkalmazást, és telepítsd.<br/>A Supervisor helyben készíti el a szükséges konténerképet.
@@ -36,7 +38,7 @@ Beállítások → Alkalmazások (Apps) → Alkalmazás telepítése (Install ap
 
 ![LIORA SpeakerID – Alkalmazás](../assets/speakerid_App.webp)
 
-Sikeres telepítés után az alkalmazás a gyárilag beállított konfigurációs értékekkel indul el. (Az MQTT nincs beállítva!) Ezek a későbbiekben a Konfiguráció fülön bármikor módosíthatók:
+Sikeres telepítés után az alkalmazás gyári konfigurációs értékei a Konfiguráció fülön érhetők el. Az MQTT-kapcsolat hitelesítési adatait még be kell állítani. Ezeket az első indítás előtt, illetve a későbbiekben bármikor módosíthatod:
 
 - MQTT-beállítások: `mqtt_host`, `mqtt_port`, `mqtt_user`, `mqtt_password`, `mqtt_prefix`
 - Modellbeállítások: `threshold`: felismerési küszöb, `margin`: elválasztási küszöb
@@ -54,7 +56,10 @@ Sikeres telepítés után az alkalmazás a gyárilag beállított konfiguráció
 
 - Hálózati beállítások: a minták fogadásához szükséges API-port beállítása (alapértelmezett: 1824).
 
-A módosítások a mentés után minden esetben újraindítják az alkalmazást.
+Mentsd a konfigurációt, majd az alkalmazás adatlapján kattints az **Indítás (Start)** gombra. A már futó alkalmazás konfigurációjának mentése újraindítja az alkalmazást.
+
+- **Megjelenítés az oldalsávon (Show in sidebar):** ajánlott bekapcsolni a kezelőfelület gyors eléréséhez.
+- **Watchdog:** az első sikeres indítás után ajánlott bekapcsolni. A Supervisor ellenőrzi a mintafogadó API elérhetőségét, és szükség esetén újraindítja az alkalmazást. Ez nem ellenőrzi a beszélőfelismerés pontosságát vagy az MQTT-kapcsolat állapotát.
 
 ## Kezelőfelület
 
