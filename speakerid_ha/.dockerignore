@@ -4,3 +4,9 @@ __pycache__
 *.onnx
 *.json
 !.dockerignore
+
+# Developer-only files must never enter the runtime build context.
+test_*.py
+test_*.js
+check_app.py
+tests/

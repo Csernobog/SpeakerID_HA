@@ -1,8 +1,9 @@
 /* Node-based frontend logic smoke test; DOM doubles, not visual/browser validation.
-   Run: node test_ui_frontend.js */
+   Run from repository root: node tests/speakerid_ha/test_ui_frontend.js */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const ui=path.join(__dirname,'app','ui');
+const app=path.resolve(__dirname,'../../speakerid_ha/app');
+const ui=path.join(app,'ui');
 const dict=lang=>JSON.parse(fs.readFileSync(path.join(ui,lang+'.json'),'utf8'));
 class Element{
  constructor(){this.textContent='';this.hidden=false;this.children=[];this.dataset={};this.classList={add(){},toggle(){}};}
@@ -34,7 +35,7 @@ assert.equal(get('score').hidden,true);
 (async()=>{
  // Exercise the real shadow-panel mount and verify the layout override is scoped to labeling.
  const panelMain={querySelectorAll:()=>[],childNodes:[]};
- const training=fs.readFileSync(path.join(__dirname,'app','training.html'),'utf8');
+ const training=fs.readFileSync(path.join(app,'training.html'),'utf8');
  const requests=[];
  ctx.fetch=async(url,options)=>{requests.push(options.cache);return {ok:true,text:async()=>url.pathname.endsWith('/training')?training:'<main></main>'};};
  ctx.DOMParser=class{parseFromString(html){const css=html.match(/<style>([\s\S]*?)<\/style>/);return {querySelectorAll:()=>css?[{textContent:css[1]}]:[],querySelector:()=>panelMain};}};

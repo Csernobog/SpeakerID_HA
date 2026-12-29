@@ -6,13 +6,21 @@ from pathlib import Path
 import sys
 import yaml
 
-root = Path(__file__).resolve().parent
+tests = Path(__file__).resolve().parent
+root = tests.parents[1] / "speakerid_ha"
 config = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
 dockerfile = (root / "Dockerfile").read_text(encoding="utf-8")
 version = re.search(r"^ARG BUILD_VERSION=(\S+)$", dockerfile, re.MULTILINE)
 assert version and version.group(1) == config["version"], "HA config/image version mismatch"
-for test in sorted(root.glob("test_*.py")):
-    assert f"COPY {test.name} /app/{test.name}" in dockerfile, f"Missing packaged regression: {test.name}"
+regressions = sorted(tests.glob("test_*.py"))
+assert regressions, "No regression scripts found"
+assert not list(root.rglob("test_*.py")), "Regression scripts must stay outside the App build context"
+assert not list(root.rglob("test_*.js")), "Frontend tests must stay outside the App build context"
+assert not (root / "check_app.py").exists(), "Preflight script must stay outside the App build context"
+copy_lines = [line.strip() for line in dockerfile.splitlines() if re.match(r"^\s*COPY\s", line)]
+assert copy_lines == ["COPY requirements.txt /app/requirements.txt", "COPY app/ /app/", "COPY run.py /app/run.py"], "Unexpected files copied into runtime image"
+for test in regressions:
+    ast.parse(test.read_text(encoding="utf-8"), filename=str(test))
 assert config["ingress"] is True
 assert config["ingress_port"] == 8099
 assert config["ports"]["8124/tcp"] == 1824
@@ -34,7 +42,7 @@ assert 'SUPERVISOR_PROXY = "172.30.32.2"' in ingress
 assert 'app.include_router(training_router)' in ingress
 assert "const appBase=new URL" in ui
 assert "const endpoint=new URL('api/training',appBase)" in ui
-print("PACKAGING PASS:", config["version"], len(list(root.glob("test_*.py"))), "regression scripts")
+print("PACKAGING PASS:", config["version"], len(regressions), "regression scripts outside App build context")
 print("LAYOUT PASS: isolated ESP collector and Ingress management")
 print("NOTE: HAOS runtime, native ARM64 image, real model, MQTT and performance are NOT validated.")
 
