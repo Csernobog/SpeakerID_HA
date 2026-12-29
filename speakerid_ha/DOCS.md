@@ -2,7 +2,7 @@
 
 ![LIORA SpeakerID – personalized voice assistant, illustrative example](https://raw.githubusercontent.com/Csernobog/SpeakerID_HA/main/docs/assets/speakerid-header.webp)
 
-**Preview 0.99** — verify in a test HA installation first.
+**Version 1.0** — verify in a test HA installation first.
 
 ## How it works
 

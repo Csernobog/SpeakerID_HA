@@ -2,9 +2,13 @@
 
 Archived development changelog. Public release history starts at 1.0 in [the HA App changelog](speakerid_ha/CHANGELOG.md).
 
+## 1.0 — clean-install acceptance build
+
+Promoted the accepted 0.99 App to 1.0 for final clean-install and sample migration/training validation. Synchronized the manifest, Docker build version, frontend cache key and App setup version label. No functional code, configuration schema or ESPHome component changes. Public GitHub Release/tag and announcement remain pending final operator acceptance.
+
 ## 0.99 — final pre-release update test
 
-Version-only test before the initial public 1.0 release. Synchronized the App manifest, Docker build version, frontend cache key and App setup documentation. No functional code, configuration schema, ESPHome component or public changelog changes. Native HA update from 0.2.12-dev6 to 0.99 is pending operator validation; clean 1.0 installation and sample migration/training will follow after acceptance.
+Version-only test before the initial public 1.0 release. Synchronized the App manifest, Docker build version, frontend cache key and App setup documentation. No functional code, configuration schema, ESPHome component or public changelog changes. Native HA update from 0.2.12-dev6 to 0.99 passed operator validation on 2026-12-29: update discovery and installation, Ingress, normal health, full-context operation and successful speaker recognition (574.7 ms). MQTT was deliberately not enabled in this test. The GitHub Actions preflight passed. The operator then confirmed removal of the test App and its data before clean 1.0 installation.
 
 ## 0.2.12-dev6 — native update test
 
