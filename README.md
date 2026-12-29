@@ -37,6 +37,14 @@ Set up a compatible ESPHome satellite → Install the App → Configure MQTT (co
 
 Project-owned HA App source and documentation: [Apache-2.0](LICENSE). Third-party code and models retain their own licenses.
 
+## Planned development
+
+- Add support for new speaker recognition models and compare their performance.
+- Optional recognition-based suppression of false wake-word activations.
+- Provide structured family context to LLMs, with explicit control over which information is shared.
+
+These are planned enhancements, not features of the current 1.0 release.
+
 ## Support the project
 
 LIORA SpeakerID is a hobby project developed and tested in a real Home Assistant environment. If it makes your smart home a little more personal, consider buying me a coffee to support continued development, testing and documentation. Your support is entirely optional and always appreciated!
